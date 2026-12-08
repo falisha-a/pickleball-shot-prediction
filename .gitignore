@@ -221,3 +221,10 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/
+outputs/
+runs/
+.venv/
+*.pt
+*.mp4
+__pycache__/
