@@ -221,7 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
-<<<<<<< HEAD
 data/
 outputs/
 runs/
@@ -229,10 +228,17 @@ runs/
 *.pt
 *.mp4
 __pycache__/
-=======
 
 # large media / tools
 *.mp4
 *.wav
 pkl/ffmpeg-*/
->>>>>>> origin/main
+
+# game clips and downloader
+*.part
+*.ytdl
+yt-dlp.exe
+pkl/hd/
+pkl/thumbs/
+*.npz
+main
