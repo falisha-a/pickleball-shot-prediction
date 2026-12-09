@@ -2,17 +2,17 @@ game_id,match_id,vod_url,youtube_id,url_t_sec,first_serve_sec,game_end_sec,fps,l
 G1,M1,https://youtu.be/r_35A7D1CQc?t=26520,r_35A7D1CQc,26520.0,,,,,,,
 G2,M1,https://youtu.be/r_35A7D1CQc?t=28205,r_35A7D1CQc,28205.0,,,,,,,
 G3,M1,https://youtu.be/r_35A7D1CQc?t=29693,r_35A7D1CQc,29693.0,,,,,,,
-G4,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,,,,,,
-G5,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,,,,,,
-G6,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,3480.3,29.97,M2.mp4,0.0,,23 rallies flagged (see review/G6_rallies.csv)
+G4,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,91.024,1260.46,29.97,M2.mp4,0.0,,"tap-labelled (527 of 532 shots, 5 not visible)"
+G5,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,1314.0,2135.0,29.97,clips/G5.mp4,1275.0,,"Claude 1080p: low confidence, no log times; first serve checked by eye"
+G6,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,2147.946,3345.0,29.97,clips/G6.mp4,2120.0,,Claude 1080p: serves from video (players still then moving) + sound; taps kept for rallies 1-18
 G8,M4,https://youtu.be/Gqq8hBZtghs?t=975,Gqq8hBZtghs,975.0,998.5,2129.58,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 14/23/15
 G9,M4,https://youtu.be/Gqq8hBZtghs?t=2192,Gqq8hBZtghs,2192.0,2212.82,3478.23,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 9/25/18
-G10,M4,https://youtu.be/Gqq8hBZtghs?t=3520,Gqq8hBZtghs,3520.0,3518.33,4309.4,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 10/18/4
-G7,M4,https://youtu.be/Gqq8hBZtghs,Gqq8hBZtghs,,0.7,970.81,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 21/17/1
+G10,M4,https://youtu.be/Gqq8hBZtghs?t=3520,Gqq8hBZtghs,3520.0,3518.33,4307.0,29.97,clips/G10.mp4,3485.0,,Claude 1080p: serve = pop near the cut from close-up to wide view (server shown in close-up just before); medium confidence
+G7,M4,https://youtu.be/Gqq8hBZtghs,Gqq8hBZtghs,,0.7,971.8,29.97,clips/G7.mp4,0.0,,Claude 1080p: serve = pop near the cut from close-up to wide view (server shown in close-up just before); medium confidence
 G11,M5,https://youtu.be/oWhZ094GWCU,oWhZ094GWCU,,,,,,,,
 G12,M5,https://youtu.be/oWhZ094GWCU?t=1143,oWhZ094GWCU,1143.0,,,,,,,
 G13,M6,https://youtu.be/TF81Zz1k26I?t=11704,TF81Zz1k26I,11704.0,,,,,,,
-G14,M7,https://youtu.be/f_UBwV5uZxo?t=36298,f_UBwV5uZxo,36298.0,,,,,,,
+G14,M7,https://youtu.be/f_UBwV5uZxo?t=36298,f_UBwV5uZxo,36298.0,36299.4,37319.6,59.94,clips/G14.mp4,36278.0,,Claude 1080p: first serve checked by eye; rest low confidence (replays/ads cut in)
 G15,M7,https://youtu.be/f_UBwV5uZxo?t=37321,f_UBwV5uZxo,37321.0,,,,,,,
 G16,M8,https://www.youtube.com/watch?v=MCHe0W5AL-M&ab_channel=PPATour-ProfessionalPickleballAssociation,MCHe0W5AL-M,,,,,,,,
 G18,M10,https://www.youtube.com/watch?v=f_UBwV5uZxo,f_UBwV5uZxo,,,,,,,,
