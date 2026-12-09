@@ -2,9 +2,9 @@ game_id,match_id,vod_url,youtube_id,url_t_sec,first_serve_sec,game_end_sec,fps,l
 G1,M1,https://youtu.be/r_35A7D1CQc?t=26520,r_35A7D1CQc,26520.0,,,,,,,
 G2,M1,https://youtu.be/r_35A7D1CQc?t=28205,r_35A7D1CQc,28205.0,,,,,,,
 G3,M1,https://youtu.be/r_35A7D1CQc?t=29693,r_35A7D1CQc,29693.0,,,,,,,
-G4,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,,,,,,
-G5,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,,,,,,
-G6,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,3480.3,29.97,M2.mp4,0.0,,23 rallies flagged (see review/G6_rallies.csv)
+G4,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,91.024,1260.46,29.97,M2.mp4,0.0,,"tap-labelled (527 of 532 shots, 5 not visible)"
+G5,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,,,29.97,M2.mp4,0.0,,not labelled yet; game runs ~1305-2130 s in M2
+G6,M2,https://youtu.be/yLAuSzRr9ls,yLAuSzRr9ls,,2147.946,3306.59,29.97,M2.mp4,0.0,,"rallies 1-18 tap-labelled; 19-43 re-aligned with taps as pins + game end 3345 s (auto, check flagged rallies)"
 G8,M4,https://youtu.be/Gqq8hBZtghs?t=975,Gqq8hBZtghs,975.0,998.5,2129.58,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 14/23/15
 G9,M4,https://youtu.be/Gqq8hBZtghs?t=2192,Gqq8hBZtghs,2192.0,2212.82,3478.23,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 9/25/18
 G10,M4,https://youtu.be/Gqq8hBZtghs?t=3520,Gqq8hBZtghs,3520.0,3518.33,4309.4,29.97,M4.mp4,0.0,,Claude 2026-12-09 360p best effort; rallies high/medium/low: 10/18/4

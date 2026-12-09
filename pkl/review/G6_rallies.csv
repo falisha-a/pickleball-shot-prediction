@@ -1,42 +1,42 @@
-rally_id,rally_nbr,n_shots,n_matched,mean_pop_score,serve_local_sec,flag,why
-R253,1,28,27,2.6,2147.449,,
-R254,2,13,11,2.61,2202.132,,
-R255,3,12,11,3.05,2235.703,,
-R256,4,3,3,3.26,2720.605,,
-R257,5,5,5,3.01,2740.278,,
-R258,6,16,16,2.78,2758.355,CHECK,starts 10s earlier than the log predicts (annotator pause?)
-R259,7,7,6,3.24,2786.811,,
-R260,8,13,13,3.22,2804.301,CHECK,starts 8s earlier than the log predicts (annotator pause?)
-R261,9,22,17,2.88,2822.819,CHECK,starts 28s earlier than the log predicts (annotator pause?)
-R262,10,4,4,2.37,2864.934,,
-R263,11,5,5,3.23,2882.355,,
-R264,12,16,15,2.59,2890.563,CHECK,starts 15s earlier than the log predicts (annotator pause?)
-R265,13,6,6,2.95,2911.966,CHECK,starts 27s earlier than the log predicts (annotator pause?)
-R266,14,3,3,3.03,2938.507,,
-R267,15,7,7,3.11,2956.229,,
-R268,16,10,9,2.8,2980.547,CHECK,starts 5s earlier than the log predicts (annotator pause?)
-R269,17,5,4,3.43,3012.938,,
-R270,18,8,8,3.04,3046.114,,
-R271,19,5,5,3.2,3068.277,CHECK,starts 18s earlier than the log predicts (annotator pause?)
-R272,20,12,10,3.13,3077.043,CHECK,starts 17s earlier than the log predicts (annotator pause?)
-R273,21,3,3,3.34,3100.925,CHECK,starts 6s earlier than the log predicts (annotator pause?)
-R274,22,9,6,3.11,3118.125,,
-R275,23,8,7,2.76,3141.229,,
-R276,24,33,29,2.85,3164.541,,
-R277,25,3,3,3.41,3220.896,CHECK,starts 5s earlier than the log predicts (annotator pause?)
-R279,27,28,23,2.69,3237.673,CHECK,starts 21s earlier than the log predicts (annotator pause?)
-R280,28,9,9,2.88,3287.183,CHECK,starts 17s earlier than the log predicts (annotator pause?)
-R281,29,23,23,3.42,3377.567,,
-R282,30,14,14,3.39,3421.639,,
-R283,31,7,7,2.97,3451.174,,
-R284,32,24,22,3.26,3460.753,CHECK,starts 11s earlier than the log predicts (annotator pause?)
-R285,33,9,0,0.0,,CHECK,no pops matched
-R286,34,8,0,0.0,,CHECK,no pops matched
-R287,35,10,0,0.0,,CHECK,no pops matched
-R289,37,21,0,0.0,,CHECK,no pops matched
-R290,38,24,0,0.0,,CHECK,no pops matched
-R291,39,5,0,0.0,,CHECK,no pops matched
-R292,40,37,0,0.0,,CHECK,no pops matched
-R293,41,22,0,0.0,,CHECK,no pops matched
-R294,42,19,0,0.0,,CHECK,no pops matched
-R295,43,14,0,0.0,,CHECK,no pops matched
+rally_id,rally_nbr,n_shots,n_matched,mean_pop_score,serve_local_sec,n_candidates,flag,why
+R253,1,28,19,3.22,2147.946,1,,
+R254,2,13,8,3.02,2189.888,1,,
+R255,3,12,7,3.08,2215.88,1,CHECK,only 7/12 shots matched a pop
+R256,4,3,2,2.8,2238.67,1,,
+R257,5,5,2,3.04,2251.483,1,CHECK,only 2/5 shots matched a pop
+R258,6,16,12,3.17,2267.732,1,,
+R259,7,7,5,2.87,2292.957,1,,
+R260,8,13,9,3.2,2310.508,1,,
+R261,9,22,14,2.89,2347.145,1,,
+R262,10,4,2,3.12,2376.608,1,CHECK,only 2/4 shots matched a pop
+R263,11,5,5,2.93,2389.988,1,,
+R264,12,16,10,3.13,2407.639,1,,
+R265,13,6,3,3.15,2432.23,1,CHECK,only 3/6 shots matched a pop
+R266,14,3,3,3.12,2452.317,1,,
+R267,15,7,6,3.33,2466.23,1,,
+R268,16,10,10,2.89,2486.985,1,,
+R269,17,5,2,3.34,2511.743,1,CHECK,only 2/5 shots matched a pop
+R270,18,8,7,2.74,2537.235,1,,
+R271,19,5,3,2.91,2608.264,69,,
+R272,20,12,7,2.8,2633.765,75,CHECK,only 7/12 shots matched a pop
+R273,21,3,1,3.28,2657.781,76,CHECK,fewer than 2 pops matched; only 1/3 shots matched a pop
+R274,22,9,6,3.01,2669.216,72,,
+R275,23,8,7,3.31,2685.087,67,,
+R276,24,33,20,2.84,2704.197,76,,
+R277,25,3,2,3.26,2758.95,77,,
+R279,27,28,16,2.86,2824.105,74,CHECK,only 16/28 shots matched a pop
+R280,28,9,4,3.04,2858.163,91,CHECK,only 4/9 shots matched a pop
+R281,29,23,14,3.33,2881.296,94,,
+R282,30,14,9,3.03,2914.646,88,,
+R283,31,7,3,2.98,2938.51,73,CHECK,only 3/7 shots matched a pop
+R284,32,24,17,3.18,2953.458,70,,
+R285,33,9,6,3.1,2983.11,79,,
+R286,34,8,6,3.26,3001.209,74,,
+R287,35,10,5,3.15,3024.47,62,CHECK,only 5/10 shots matched a pop
+R289,37,21,15,2.91,3095.459,73,CHECK,"61s break before it, log suggests ~21s"
+R290,38,24,16,3.23,3125.291,84,,
+R291,39,5,2,3.05,3165.322,83,CHECK,only 2/5 shots matched a pop
+R292,40,37,26,3.09,3185.651,83,,
+R293,41,22,11,2.99,3224.249,67,CHECK,only 11/22 shots matched a pop
+R294,42,19,7,2.99,3261.43,42,CHECK,only 7/19 shots matched a pop
+R295,43,14,10,2.94,3291.883,27,,
