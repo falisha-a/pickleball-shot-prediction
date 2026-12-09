@@ -1,0 +1,32 @@
+rally_id,rally_nbr,n_shots,n_matched,mean_pop_score,serve_local_sec,n_candidates,flag,why
+R1031,1,10,6,2.84,21.473,3,,
+R1032,2,7,4,2.88,59.402,48,CHECK,only 4/7 shots matched a pop
+R1033,3,9,7,3.25,77.88,61,,
+R1034,4,16,12,3.3,101.785,69,,
+R1035,5,6,6,3.47,141.375,87,,
+R1036,6,9,8,3.0,178.033,100,,
+R1037,7,10,9,3.45,203.186,101,,
+R1038,8,4,2,3.55,234.069,100,CHECK,only 2/4 shots matched a pop
+R1039,9,51,26,3.04,244.541,96,CHECK,only 26/51 shots matched a pop
+R1040,10,1,1,3.58,331.302,90,,
+R1041,11,12,9,3.34,338.233,82,,
+R1042,12,3,2,3.58,365.383,84,,
+R1043,13,10,8,3.34,376.047,77,,
+R1044,14,6,4,3.09,403.905,73,,
+R1045,15,3,3,3.35,421.21,72,,
+R1046,16,23,13,3.14,435.438,80,CHECK,only 13/23 shots matched a pop
+R1047,17,24,14,3.09,487.52,77,CHECK,only 14/24 shots matched a pop
+R1048,18,5,0,0.0,,78,CHECK,rally not found in the audio
+R1049,19,4,0,0.0,,74,CHECK,rally not found in the audio
+R1050,20,5,4,3.56,533.182,84,,
+R1051,21,9,9,3.05,571.147,89,,
+R1052,22,4,3,2.48,593.229,76,,
+R1053,23,23,16,2.95,614.975,79,,
+R1054,24,6,3,2.36,658.826,81,CHECK,only 3/6 shots matched a pop
+R1055,25,4,3,2.68,676.775,98,,
+R1057,27,4,4,3.51,690.887,85,,
+R1058,28,34,20,3.09,704.348,94,CHECK,only 20/34 shots matched a pop
+R1059,29,27,11,3.21,773.195,78,CHECK,only 11/27 shots matched a pop
+R1060,30,8,4,2.87,828.453,74,CHECK,only 4/8 shots matched a pop
+R1061,31,10,5,2.35,849.757,50,CHECK,only 5/10 shots matched a pop
+R1063,33,18,9,3.09,874.214,42,CHECK,only 9/18 shots matched a pop
