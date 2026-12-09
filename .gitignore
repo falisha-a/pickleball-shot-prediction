@@ -221,6 +221,13 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/
+outputs/
+runs/
+.venv/
+*.pt
+*.mp4
+__pycache__/
 
 # large media / tools
 *.mp4
@@ -234,3 +241,4 @@ yt-dlp.exe
 pkl/hd/
 pkl/thumbs/
 *.npz
+main
