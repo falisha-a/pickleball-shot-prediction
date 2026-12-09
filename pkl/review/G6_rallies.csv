@@ -1,0 +1,42 @@
+rally_id,rally_nbr,n_shots,n_matched,mean_pop_score,serve_local_sec,flag,why
+R253,1,28,27,2.6,2147.449,,
+R254,2,13,11,2.61,2202.132,,
+R255,3,12,11,3.05,2235.703,,
+R256,4,3,3,3.26,2720.605,,
+R257,5,5,5,3.01,2740.278,,
+R258,6,16,16,2.78,2758.355,CHECK,starts 10s earlier than the log predicts (annotator pause?)
+R259,7,7,6,3.24,2786.811,,
+R260,8,13,13,3.22,2804.301,CHECK,starts 8s earlier than the log predicts (annotator pause?)
+R261,9,22,17,2.88,2822.819,CHECK,starts 28s earlier than the log predicts (annotator pause?)
+R262,10,4,4,2.37,2864.934,,
+R263,11,5,5,3.23,2882.355,,
+R264,12,16,15,2.59,2890.563,CHECK,starts 15s earlier than the log predicts (annotator pause?)
+R265,13,6,6,2.95,2911.966,CHECK,starts 27s earlier than the log predicts (annotator pause?)
+R266,14,3,3,3.03,2938.507,,
+R267,15,7,7,3.11,2956.229,,
+R268,16,10,9,2.8,2980.547,CHECK,starts 5s earlier than the log predicts (annotator pause?)
+R269,17,5,4,3.43,3012.938,,
+R270,18,8,8,3.04,3046.114,,
+R271,19,5,5,3.2,3068.277,CHECK,starts 18s earlier than the log predicts (annotator pause?)
+R272,20,12,10,3.13,3077.043,CHECK,starts 17s earlier than the log predicts (annotator pause?)
+R273,21,3,3,3.34,3100.925,CHECK,starts 6s earlier than the log predicts (annotator pause?)
+R274,22,9,6,3.11,3118.125,,
+R275,23,8,7,2.76,3141.229,,
+R276,24,33,29,2.85,3164.541,,
+R277,25,3,3,3.41,3220.896,CHECK,starts 5s earlier than the log predicts (annotator pause?)
+R279,27,28,23,2.69,3237.673,CHECK,starts 21s earlier than the log predicts (annotator pause?)
+R280,28,9,9,2.88,3287.183,CHECK,starts 17s earlier than the log predicts (annotator pause?)
+R281,29,23,23,3.42,3377.567,,
+R282,30,14,14,3.39,3421.639,,
+R283,31,7,7,2.97,3451.174,,
+R284,32,24,22,3.26,3460.753,CHECK,starts 11s earlier than the log predicts (annotator pause?)
+R285,33,9,0,0.0,,CHECK,no pops matched
+R286,34,8,0,0.0,,CHECK,no pops matched
+R287,35,10,0,0.0,,CHECK,no pops matched
+R289,37,21,0,0.0,,CHECK,no pops matched
+R290,38,24,0,0.0,,CHECK,no pops matched
+R291,39,5,0,0.0,,CHECK,no pops matched
+R292,40,37,0,0.0,,CHECK,no pops matched
+R293,41,22,0,0.0,,CHECK,no pops matched
+R294,42,19,0,0.0,,CHECK,no pops matched
+R295,43,14,0,0.0,,CHECK,no pops matched
