@@ -226,3 +226,11 @@ __marimo__/
 *.mp4
 *.wav
 pkl/ffmpeg-*/
+
+# game clips and downloader
+*.part
+*.ytdl
+yt-dlp.exe
+pkl/hd/
+pkl/thumbs/
+*.npz
