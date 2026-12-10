@@ -1,0 +1,9 @@
+{
+  "_help": "One entry per YouTube video id (games.csv youtube_id). Either give 'corners' (4 court corners, normalised x/W, y/H, order: far-left, far-right, near-right, near-left; made by scripts/mark_court.py) and the court polygon, net line and far-crop box are derived from them, or give 'poly', 'net_y' and 'far_crop' explicitly (as for the M2 entry).",
+  "yLAuSzRr9ls": {
+    "note": "M2 (G4, G5, G6). Hand-tuned before per-video config existed; kept explicit so results do not change.",
+    "poly": [[0.320, 0.118], [0.6875, 0.118], [0.986, 1.0], [0.0, 1.0], [0.0, 0.88]],
+    "net_y": 0.33,
+    "far_crop": [0.2604, 0.0370, 0.7813, 0.3704]
+  }
+}

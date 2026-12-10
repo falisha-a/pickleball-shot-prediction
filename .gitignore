@@ -221,8 +221,24 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+data/
+outputs/
+runs/
+.venv/
+*.pt
+*.mp4
+__pycache__/
 
 # large media / tools
 *.mp4
 *.wav
 pkl/ffmpeg-*/
+
+# game clips and downloader
+*.part
+*.ytdl
+yt-dlp.exe
+pkl/hd/
+pkl/thumbs/
+*.npz
+main
