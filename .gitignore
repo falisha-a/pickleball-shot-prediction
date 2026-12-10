@@ -242,3 +242,4 @@ pkl/hd/
 pkl/thumbs/
 *.npz
 main
+.DS_Store

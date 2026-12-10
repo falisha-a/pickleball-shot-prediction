@@ -2,8 +2,82 @@
   "_help": "One entry per YouTube video id (games.csv youtube_id). Either give 'corners' (4 court corners, normalised x/W, y/H, order: far-left, far-right, near-right, near-left; made by scripts/mark_court.py) and the court polygon, net line and far-crop box are derived from them, or give 'poly', 'net_y' and 'far_crop' explicitly (as for the M2 entry).",
   "yLAuSzRr9ls": {
     "note": "M2 (G4, G5, G6). Hand-tuned before per-video config existed; kept explicit so results do not change.",
-    "poly": [[0.320, 0.118], [0.6875, 0.118], [0.986, 1.0], [0.0, 1.0], [0.0, 0.88]],
+    "poly": [
+      [
+        0.32,
+        0.118
+      ],
+      [
+        0.6875,
+        0.118
+      ],
+      [
+        0.986,
+        1.0
+      ],
+      [
+        0.0,
+        1.0
+      ],
+      [
+        0.0,
+        0.88
+      ]
+    ],
     "net_y": 0.33,
-    "far_crop": [0.2604, 0.0370, 0.7813, 0.3704]
+    "far_crop": [
+      0.2604,
+      0.037,
+      0.7813,
+      0.3704
+    ]
+  },
+  "Gqq8hBZtghs": {
+    "note": "marked for G7",
+    "corners": [
+      [
+        0.338,
+        0.387
+      ],
+      [
+        0.6323,
+        0.3917
+      ],
+      [
+        0.7927,
+        0.9157
+      ],
+      [
+        0.1661,
+        0.9083
+      ]
+    ],
+    "margin": [
+      0.05,
+      0.03
+    ],
+    "to_bottom": false,
+    "note_margin": "tight player area: the loose default counted 14-16 'players' (crowd, officials) per window in G8"
+  },
+  "f_UBwV5uZxo": {
+    "note": "marked for G14",
+    "corners": [
+      [
+        0.3635,
+        0.2213
+      ],
+      [
+        0.6333,
+        0.2194
+      ],
+      [
+        0.9057,
+        0.9259
+      ],
+      [
+        0.1,
+        0.9343
+      ]
+    ]
   }
 }
