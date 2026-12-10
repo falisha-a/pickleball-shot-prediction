@@ -14,8 +14,9 @@ CLASSES  (combined label -> class; group decision: speed-up = SP only, hand batt
     O, HB, Res, tzApp, tzRep, tsL, L, E, A, OH -> "other (incl. hand battle)"      U (unknown) -> left out
     Pass --no-other to leave the "other" class out of the main task entirely.
 
-SPLIT   by game: --val G23 (validation), --test G35 (test), every other game with pose = train. Models are fitted on
-    train games only and scored on val and on test (--cv split). If no val/test game has pose yet, --cv auto falls
+SPLIT   by game, from configs/split.json (--split-config): test / val / train games (plus "train_before N" and
+    "exclude"). Models are fitted on train games only and scored on val and on test (--cv split). No game ids are
+    hardcoded here. If no val/test game has pose yet, --cv auto falls
     back to leave-one-rally-out (--cv loro forces it; it is also the fallback when too little data).
 WHAT IS EVALUATED
     * main task  : rally shots 3+  -> drive / drop / dink / speed-up   (leave-one-rally-out CV)
@@ -63,7 +64,13 @@ MAP = {"SE": "serve", "R": "return", "tsDrv": "drive", "tsDrp": "drop", "D": "di
        **{c: OTHER for c in OTHER_CODES}}
 MAIN = ["drive", "drop", "dink", "speed-up", OTHER]
 CTX_CLASSES = ["serve", "return", "drive", "drop", "dink", "speed-up", "other", "unk"]
-FEATS = ["wrist_h", "wrist_speed", "wrist_h_d10", "elbow", "lean", "stance", "near"]
+FEATS_V1 = ["wrist_h", "wrist_speed", "wrist_h_d10", "elbow", "lean", "stance", "near"]
+# v2 adds: wrist height vs the shoulder, the wrist's path over the whole window (height and speed at the start, middle
+# and end), and the hitter's position in the image (feet x, y). The hitting hand comes from player.csv dom_hand.
+FEATS_V2 = FEATS_V1 + ["wrist_vs_shoulder", "h_start", "h_mid", "h_end", "v_start", "v_mid", "v_end"]   # final model: no court position
+FEATS_V2POS = FEATS_V2 + ["feet_x", "feet_y"]     # experiment only: adds the hitter's image position (can leak player habits)
+FEATS = FEATS_V1   # set from --features in main()
+IMG_W, IMG_H = 1920.0, 1080.0   # pose runs use 1080p frames; boxes are in these pixels
 KMIN = 0.3   # min keypoint confidence
 
 
@@ -72,6 +79,23 @@ def combined_labels(S):
     """{(game, rally_nbr, shot_nbr): code}: shot_type, falling back to shot_type_orig when shot_type is empty."""
     code = S.shot_type.where(S.shot_type.notna() & (S.shot_type.astype(str).str.strip() != ""), S.shot_type_orig)
     return {(g, r, n): c for g, r, n, c in zip(S.game_id, S.rally_nbr, S.shot_nbr, code) if isinstance(c, str)}
+
+
+def load_split(path):
+    """configs/split.json -> function game_id -> 'train' | 'val' | 'test' | 'unused'."""
+    cfg = json.loads(Path(path).read_text())
+    num = lambda g: int(g[1:]) if g[1:].isdigit() else 10 ** 9
+    def which(g):
+        if g in cfg.get("exclude", []):
+            return "unused"
+        if g in cfg.get("test", []):
+            return "test"
+        if g in cfg.get("val", []):
+            return "val"
+        if g in cfg.get("train", []) or ("train_before" in cfg and num(g) < cfg["train_before"]):
+            return "train"
+        return "unused"
+    return which, cfg
 
 
 def label_counts(pkl):
@@ -85,6 +109,8 @@ def label_counts(pkl):
 def load_shots(runs, pkl):
     """One row per kept shot with its class, context and the hitter's keypoint track."""
     lab = combined_labels(pd.read_csv(Path(pkl) / "shots.csv"))
+    pl = pd.read_csv(Path(pkl) / "player.csv")
+    hand_of = dict(zip(pl.player_id, pl.dom_hand))
     rows, seen = [], set()
     for run in runs:
         for gdir in sorted(Path(run).iterdir()):
@@ -102,11 +128,12 @@ def load_shots(runs, pkl):
                 m = (det["span_id"] == int(r.span_id)) & (det["track_id"] == int(r.hitter_track_id))
                 o = np.argsort(det["t"][m])
                 prev = lab.get((game, r.rally_nbr, r.shot_nbr - 1))
-                rows.append(dict(game=game, shot_id=r.shot_id, rally=f"{game}_{r.rally_nbr}", shot_nbr=int(r.shot_nbr),
+                rows.append(dict(game=game, shot_id=r.shot_id, player=r.player_id, rally=f"{game}_{r.rally_nbr}", shot_nbr=int(r.shot_nbr),
                                  contact=float(r.contact_sec), near=1.0 if r.hitter_side == "near" else 0.0,
                                  cls=MAP.get(lab.get((game, r.rally_nbr, r.shot_nbr))),
                                  prev=("unk" if not isinstance(prev, str) else MAP.get(prev, "other")),
-                                 t=det["t"][m][o], kp=det["kpts"][m][o]))
+                                 hand=hand_of.get(r.player_id) if hand_of.get(r.player_id) in ("R", "L") else None,
+                                 t=det["t"][m][o], kp=det["kpts"][m][o], box=det["box"][m][o]))
     return pd.DataFrame(rows)
 
 
@@ -115,11 +142,12 @@ def _ok(kp, j):
     return kp[:, j, 2] >= KMIN
 
 
-def pose_features(t, kp, contact, k, near):
+def pose_features(t, kp, contact, k, near, hand=None, box=None, v2=False):
     """Feature vector (dict) from the hitter's track, using only frames up to contact - k frames. None if unusable."""
     te = contact - k / FPS
     m = t <= te + 0.5 / FPS
     t, kp = t[m], kp[m]
+    box = box[m] if box is not None else None
     if len(t) < 6 or te - t[-1] > 3 / FPS:       # track too short, or it ended well before the cut-off
         return None
     both = _ok(kp, 5) & _ok(kp, 6) & _ok(kp, 11) & _ok(kp, 12)
@@ -140,6 +168,8 @@ def pose_features(t, kp, contact, k, near):
         speed.append(np.nanmean(v) if np.isfinite(v).any() else np.nan)
     speed = np.array(speed)
     side = int(np.nanargmax(speed)) if np.isfinite(speed).any() else int(np.argmax([_ok(kp, 9).mean(), _ok(kp, 10).mean()]))
+    if v2 and hand in ("R", "L"):
+        side = 1 if hand == "R" else 0                      # COCO: 9 = left wrist, 10 = right wrist (the person's own side)
     w, sh, el = 9 + side, 5 + side, 7 + side
 
     def wrist_h(idx):
@@ -160,9 +190,27 @@ def pose_features(t, kp, contact, k, near):
         d = sh_mid[-1] - hip_mid[-1]
         lean = float(np.degrees(np.arctan2(abs(d[0]), -d[1])))
     stance = float(abs(kp[-1, 15, 0] - kp[-1, 16, 0]) / Lm) if _ok(kp, 15)[-1] and _ok(kp, 16)[-1] else np.nan
-    return dict(wrist_h=h_now, wrist_speed=float(speed[side]) if np.isfinite(speed[side]) else np.nan,
-                wrist_h_d10=h_now - h_old if np.isfinite(h_now) and np.isfinite(h_old) else np.nan,
-                elbow=elbow, lean=lean, stance=stance, near=near)
+    out = dict(wrist_h=h_now, wrist_speed=float(speed[side]) if np.isfinite(speed[side]) else np.nan,
+               wrist_h_d10=h_now - h_old if np.isfinite(h_now) and np.isfinite(h_old) else np.nan,
+               elbow=elbow, lean=lean, stance=stance, near=near)
+    if not v2:
+        return out
+    # --- v2: wrist vs shoulder, whole-window path (feet_x/feet_y are computed only for the v2pos experiment)
+    out["wrist_vs_shoulder"] = float((kp[-1, sh, 1] - kp[-1, w, 1]) / Lm) if _ok(kp, w)[-1] and _ok(kp, sh)[-1] else np.nan
+    hs = np.array([wrist_h(i) for i in range(n)])                       # wrist height above hip for every frame
+    p = (kp[:, w, :2] - kp[:, sh, :2]) / Lm
+    p[~(_ok(kp, w) & _ok(kp, sh))] = np.nan
+    v = np.r_[np.nan, np.linalg.norm(np.diff(p, axis=0), axis=1) / np.maximum(np.diff(t), 1e-3)]   # arm speed per frame
+    thirds = np.array_split(np.arange(n), 3)
+    for name, ix in zip(("start", "mid", "end"), thirds):
+        out[f"h_{name}"] = float(np.nanmedian(hs[ix])) if np.isfinite(hs[ix]).any() else np.nan
+        out[f"v_{name}"] = float(np.nanmean(v[ix])) if np.isfinite(v[ix]).any() else np.nan
+    if box is not None and len(box):
+        out["feet_x"] = float(np.median((box[-5:, 0] + box[-5:, 2]) / 2) / IMG_W)
+        out["feet_y"] = float(np.median(box[-5:, 3]) / IMG_H)
+    else:
+        out["feet_x"] = out["feet_y"] = np.nan
+    return out
 
 
 def context_matrix(df):
@@ -183,8 +231,8 @@ def make_models():
     lr = lambda: make_pipeline(SimpleImputer(strategy="median"), StandardScaler(),
                                LogisticRegression(max_iter=3000, class_weight="balanced", C=1.0))
     rf = lambda: make_pipeline(SimpleImputer(strategy="median"),
-                               RandomForestClassifier(300, min_samples_leaf=2, class_weight="balanced_subsample",
-                                                      random_state=0, n_jobs=-1))
+                               RandomForestClassifier(200, min_samples_leaf=2, class_weight="balanced",
+                                                      random_state=0, n_jobs=2))
     # name -> (estimator factory, which inputs: pose / ctx / both)
     return {"majority": (lambda: DummyClassifier(strategy="most_frequent"), "ctx"),
             "context LR": (lr, "ctx"), "pose LR": (lr, "pose"), "pose RF": (rf, "pose"), "pose+ctx RF": (rf, "both")}
@@ -202,9 +250,11 @@ def loro_predict(make, X, y, groups):
 
 
 def score(y, p, labels=None):
-    from sklearn.metrics import accuracy_score, f1_score
+    """accuracy, macro F1, balanced accuracy (mean per-class recall over the classes present in y)"""
+    from sklearn.metrics import accuracy_score, balanced_accuracy_score, f1_score
     labels = labels or sorted(set(y))
-    return accuracy_score(y, p), f1_score(y, p, labels=labels, average="macro", zero_division=0)
+    return (accuracy_score(y, p), f1_score(y, p, labels=labels, average="macro", zero_division=0),
+            balanced_accuracy_score(y, p) if len(set(y)) > 1 else accuracy_score(y, p))
 
 
 def split_predict(make, X, y, df):
@@ -214,6 +264,21 @@ def split_predict(make, X, y, df):
     est = make(); est.fit(X[tr], y[tr])
     pred[~tr] = est.predict(X[~tr])
     return pred
+
+
+def bootstrap_std(y, p, rallies, classes, B=200, seed=0):
+    """Std of accuracy and macro F1 when whole rallies are resampled with replacement (B times) from the out-of-fold
+    predictions. Leave-one-rally-out folds are single rallies, whose own macro F1 is meaningless (one or two classes),
+    so this is the uncertainty we report instead of a std over folds."""
+    rng = np.random.default_rng(seed)
+    idx = {r: np.flatnonzero(rallies == r) for r in np.unique(rallies)}
+    keys = list(idx)
+    accs, f1s = [], []
+    for _ in range(B):
+        ii = np.concatenate([idx[keys[j]] for j in rng.integers(0, len(keys), len(keys))])
+        a_, f_, _ = score(y[ii], p[ii], [c for c in classes if (y[ii] == c).any()])
+        accs.append(a_); f1s.append(f_)
+    return float(np.std(accs)), float(np.std(f1s))
 
 
 def run_task(df, classes, ks, name, models, cv="loro"):
@@ -242,9 +307,12 @@ def run_task(df, classes, ks, name, models, cv="loro"):
                 for sname, m in subsets.items():
                     if m.sum() == 0:
                         continue
-                    acc, f1 = score(y[m], p[m], [c for c in classes if (y[m] == c).any()])
+                    present = [c for c in classes if (y[m] == c).any()]
+                    acc, f1, bal = score(y[m], p[m], present)
+                    acc_sd, f1_sd = bootstrap_std(y[m], p[m], groups[m], present)
                     rows.append(dict(task=name, eval=ev, subset=sname, model=mname, k=k, n=int(m.sum()),
-                                     accuracy=round(acc, 3), macro_f1=round(f1, 3)))
+                                     n_rallies=int(len(set(groups[m]))), accuracy=round(acc, 3), acc_std=round(acc_sd, 3), balanced_acc=round(bal, 3),
+                                     macro_f1=round(f1, 3), f1_std=round(f1_sd, 3), small_n=bool(m.sum() < 30)))
     return rows, preds, evals
 
 
@@ -271,7 +339,8 @@ def f1_plot(res, task, subset, path, title, ev):
     fig, ax = plt.subplots(figsize=(6, 4))
     for mname, g in r.groupby("model", sort=False):
         g = g.sort_values("k")
-        ax.plot(g.k, g.macro_f1, marker="o", ls="--" if mname in ("majority", "context LR") else "-", label=mname)
+        base = mname in ("majority", "context LR")
+        ax.errorbar(g.k, g.macro_f1, yerr=None if base else g.f1_std, marker="o", capsize=3, ls="--" if base else "-", label=mname)
     ax.set_xlabel("frames before contact where the sequence ends (k)\n(15 frames = 0.5 s)")
     ax.set_ylabel("macro F1"); ax.set_title(title, fontsize=10); ax.set_ylim(0, 1)
     ax.set_xticks(sorted(r.k.unique())); ax.grid(alpha=.3); ax.legend(fontsize=8)
@@ -290,9 +359,10 @@ def main():
                     help="split = train/val/test by game; loro = leave-one-rally-out; auto = split when a val or test game has pose")
     ap.add_argument("--figs-dir", default=str(REPO / "outputs" / "presentation"), help="where make_presentation_figs.py writes")
     ap.add_argument("--no-figs", action="store_true", help="skip regenerating the presentation figures")
+    ap.add_argument("--features", choices=["v1", "v2", "v2pos"], default="v2",
+                    help="v1 = original 7 features, faster wrist; v2 = + dom_hand, wrist vs shoulder, whole-window path (final model); v2pos = v2 + court position (experiment only)")
     ap.add_argument("--no-other", action="store_true", help="leave the 'other (incl. hand battle)' class out of the main task")
-    ap.add_argument("--val", nargs="+", default=["G23"], help="validation game(s)")
-    ap.add_argument("--test", nargs="+", default=["G35"], help="test game(s); all other games are train")
+    ap.add_argument("--split-config", default=str(REPO / "configs" / "split.json"), help="train/val/test games")
     a = ap.parse_args()
     out = Path(a.out_dir); out.mkdir(parents=True, exist_ok=True)
 
@@ -302,23 +372,30 @@ def main():
     df = df[df.cls.notna()].reset_index(drop=True)
 
     print("2. pose features for every k (sequence ends k frames before contact)")
+    global FEATS
+    FEATS = {"v1": FEATS_V1, "v2": FEATS_V2, "v2pos": FEATS_V2POS}[a.features]
+    print(f"   feature set {a.features}: {FEATS}")
     for k in a.ks:
-        df[f"f{k}"] = [pose_features(r.t, r.kp, r.contact, k, r.near) for r in df.itertuples()]
+        df[f"f{k}"] = [pose_features(r.t, r.kp, r.contact, k, r.near, r.hand, r.box, v2=a.features != "v1") for r in df.itertuples()]
     usable = df[[f"f{k}" for k in a.ks]].apply(lambda c: c.notna()).all(axis=1)
     print(f"   {int(usable.sum())}/{len(df)} shots have features for every k (rest dropped: track too short / no torso)")
     df = df[usable].reset_index(drop=True)
 
-    df["split"] = np.where(df.game.isin(a.val), "val", np.where(df.game.isin(a.test), "test", "train"))
+    which, cfg = load_split(a.split_config)
+    df["split"] = df.game.map(which)
+    if (df.split == "unused").any():
+        print(f"   not used (not in {Path(a.split_config).name} or excluded): {sorted(df[df.split == 'unused'].game.unique())}")
+    df = df[df.split != "unused"].reset_index(drop=True)
     lc = label_counts(a.pkl); lc.to_csv(out / "label_counts_all_games.csv")
     print("\n   labels in shots.csv, class counts per game (combined label):")
-    print(lc.loc[[g for g in lc.index if g in set(df.game) | set(a.val) | set(a.test)]].to_string())
+    print(lc.loc[[g for g in lc.index if g in set(df.game) | set(cfg.get('val', [])) | set(cfg.get('test', []))]].to_string())
     cnt = pd.crosstab(df.cls, df.game, margins=True)
     print("\n   kept shots with pose, by class x game:\n" + cnt.to_string())
     cnt.to_csv(out / "class_counts.csv")
     has_eval = df.split.isin(["val", "test"]).any()
     cv = a.cv if a.cv != "auto" else ("split" if has_eval else "loro")
     if cv == "split" and not has_eval:
-        print(f"   NOTE: no pose yet for val {a.val} / test {a.test} games, using leave-one-rally-out instead"); cv = "loro"
+        print(f"   NOTE: no pose yet for val {cfg.get('val')} / test {cfg.get('test')} games, using leave-one-rally-out on the train games"); cv = "loro"
     print(f"\n   evaluation: {cv}; games by split: " + str(df.groupby('split').game.unique().apply(list).to_dict()))
 
     models = make_models()
@@ -333,6 +410,10 @@ def main():
         rows += r2
     res = pd.DataFrame(rows)
     res.to_csv(out / "results.csv", index=False)
+    pr = rally3[["game", "shot_id", "rally", "shot_nbr", "cls"]].copy()          # out-of-fold predictions, for audit
+    for (mname, k), p_ in preds.items():
+        pr[f"{mname}_k{k}"] = p_
+    pr.to_csv(out / "predictions_rally3plus.csv", index=False)
 
     tag = lambda ev: "" if ev == "loro" else f"_{ev}"
     ttl = lambda ev: "leave-one-rally-out" if ev == "loro" else f"{ev} games"

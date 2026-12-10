@@ -1,0 +1,9 @@
+{
+  "_help": "Train/val/test split by game for scripts/shot_type_model.py. A game is test if listed in 'test', val if in 'val', train if listed in 'train' or if its number is below 'train_before'. 'exclude' games are never used (e.g. a game that shares a video with the val/test game). Games not matching anything are unused. Only games that have pose output (timestamps + run_shot_pose.py) take part.",
+  "test": ["G35"],
+  "val": ["G22"],
+  "train": ["G28", "G30"],
+  "train_before": 16,
+  "exclude": ["G16"],
+  "_why_exclude": "G16 shares video MCHe0W5AL-M with val game G22"
+}

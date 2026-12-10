@@ -98,7 +98,7 @@ COURT_POLY = np.array([[0.320, 0.118], [0.6875, 0.118], [0.986, 1.0], [0.0, 1.0]
 CAMERA_CONFIG = REPO / "configs" / "cameras.json"
 
 
-def camera_from_corners(corners, margin_x=0.30, margin_y=0.12):
+def camera_from_corners(corners, margin_x=0.30, margin_y=0.12, to_bottom=True):
     """Derive (court polygon, net_y, far_crop) from 4 court corners (normalised; far-left, far-right, near-right,
     near-left). net_y = where the two diagonals cross (the net sits at the middle of the court). The polygon is the
     court grown about its centre (people stand outside the lines) and clipped to the frame; the far crop is the
@@ -112,7 +112,8 @@ def camera_from_corners(corners, margin_x=0.30, margin_y=0.12):
     net_y = ((x1 * y3 - y1 * x3) * (y2 - y4) - (y1 - y3) * (x2 * y4 - y2 * x4)) / den
     ctr = c.mean(0)
     poly = ctr + (c - ctr) * np.array([1 + margin_x, 1 + margin_y])
-    poly[2:, 1] = 1.0                                           # near edge: players run past the near baseline, to the frame bottom
+    if to_bottom:
+        poly[2:, 1] = 1.0                                       # near edge: players run past the near baseline, to the frame bottom
     poly = np.clip(poly, 0, 1)
     far = c[:2]
     fc = (max(far[:, 0].min() - 0.10, 0), max(far[:, 1].min() - 0.08, 0), min(far[:, 0].max() + 0.10, 1), min(net_y + 0.04, 1))
@@ -128,7 +129,7 @@ def use_camera(yt_id, cfg_path=None):
     if not e:
         return None
     if "corners" in e:
-        poly, net, fc = camera_from_corners(e["corners"])
+        poly, net, fc = camera_from_corners(e["corners"], *e.get("margin", [0.30, 0.12]), to_bottom=e.get("to_bottom", True))
         how = "derived from 4 marked corners"
     else:
         poly, net, fc = np.array(e["poly"], np.float32), float(e["net_y"]), tuple(e["far_crop"])
@@ -204,12 +205,22 @@ def build_manifest(game: str, pkl: Path, pre: float, post: float, csv_tol: float
     return M
 
 
-def pick_sample(M: pd.DataFrame, n: int, rallies=None) -> pd.Series:
+def pick_sample(M: pd.DataFrame, n: int, rallies=None, rally_shots: int = 0, min_rally: int = 6) -> pd.Series:
     """Boolean mask of eligible shots to process: all if n == 0, else n evenly spaced in time order.
-    With `rallies`, every eligible shot of those rally numbers instead."""
+    With `rallies`, every eligible shot of those rally numbers instead. With `rally_shots`, whole rallies
+    (with >= min_rally eligible shots, so rally parity has enough to pool) evenly spaced through the game until
+    about that many shots are selected."""
     el = M[M.status == "eligible"].sort_values("contact_sec")
     if rallies:
         return M.index.isin(el[el.rally_nbr.isin(rallies)].index)
+    if rally_shots:
+        cnt = el.groupby("rally_nbr").size(); cnt = cnt[cnt >= min_rally]
+        if cnt.sum() <= rally_shots:
+            pick = cnt.index
+        else:
+            k = int(np.ceil(rally_shots / cnt.mean()))
+            pick = cnt.index[np.unique(np.linspace(0, len(cnt) - 1, k).round().astype(int))]
+        return M.index.isin(el[el.rally_nbr.isin(pick)].index)
     if n <= 0 or len(el) <= n:
         keep = el.index
     else:
@@ -545,7 +556,7 @@ def process_game(game, a, games_df):
     n_all = len(M)
     pre_drops = reason_counts(M, "dropped")
     n_elig = int((M.status == "eligible").sum())
-    mask = pick_sample(M, a.sample, a.rallies)
+    mask = pick_sample(M, a.sample, a.rallies, a.rally_shots)
     M["selected"] = mask
     for c_ in ("win_start_used", "win_end_used"):
         M[c_] = M[c_.replace("_used", "")]
@@ -715,6 +726,8 @@ def main():
     ap.add_argument("--parity-min-shots", type=int, default=4, help="measured shots a rally needs for parity inference")
     ap.add_argument("--parity-min-conf", type=float, default=0.2, help="min mean evidence agreement for a rally to be assigned")
     ap.add_argument("--min-swing-parity", type=float, default=1.0, help="min swing for the hitter once the side is known")
+    ap.add_argument("--rally-shots", type=int, default=0,
+                    help="sample whole rallies, evenly spaced through the game, until about this many shots (instead of --sample)")
     ap.add_argument("--rallies", type=int, nargs="+", help="only process every eligible shot of these rally numbers")
     ap.add_argument("--min-swing", type=float, default=1.5, help="min peak wrist speed (body-heights/s) for the hitter")
     ap.add_argument("--allow-unmeasured", action="store_true",
