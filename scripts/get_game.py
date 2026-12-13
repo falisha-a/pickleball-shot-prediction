@@ -15,13 +15,34 @@ Output: data/<game_id>_chunk.mp4, or --out PATH
 import argparse
 import csv
 import io
+import json
 import shutil
 import subprocess
 import sys
+import time
 from pathlib import Path
 
 REPO = Path(__file__).resolve().parents[1]
 DATA = REPO / "data"
+DOWNLOAD_CONFIG = REPO / "configs" / "download.json"
+BOT_CHECK = "to confirm you"          # "Sign in to confirm you're not a bot" (the apostrophe varies)
+
+
+def download_config() -> dict:
+    cfg = {"cookies_from_browser": "", "attempts": 4, "backoff_s": 20, "timeout_s": 300}
+    if DOWNLOAD_CONFIG.exists():
+        cfg.update(json.loads(DOWNLOAD_CONFIG.read_text()))
+    return cfg
+
+
+def auth_args() -> list[str]:
+    """yt-dlp options every call needs: browser cookies (from the config) and the JavaScript runtime."""
+    cfg = download_config()
+    args = ["--cookies-from-browser", cfg["cookies_from_browser"]] if cfg["cookies_from_browser"] else []
+    deno = Path(sys.executable).parent / "deno"
+    if deno.exists():
+        args += ["--js-runtimes", f"deno:{deno}"]
+    return args
 
 
 def load_games_csv(explicit: str | None) -> list[dict]:
@@ -52,7 +73,7 @@ def find_tool(name: str) -> str:
 
 
 def download_section(yt_id: str, start: float, end: float, out: Path, max_height: int = 1080,
-                     quiet: bool = True) -> Path:
+                     quiet: bool = True, timeout_s: float | None = None) -> Path:
     """Download YouTube seconds [start, end] of video yt_id to `out` (mp4, <= max_height, H.264 if offered)."""
     out = Path(out)
     out.parent.mkdir(parents=True, exist_ok=True)
@@ -67,14 +88,49 @@ def download_section(yt_id: str, start: float, end: float, out: Path, max_height
         "--ffmpeg-location", find_tool("ffmpeg"),
         "--force-overwrites",
         "-o", str(out),
+        *auth_args(),
     ]
-    if quiet:
-        p = subprocess.run(cmd, capture_output=True, text=True)
-        if p.returncode:
-            raise RuntimeError(f"yt-dlp failed for {yt_id} {start}-{end}: {p.stderr[-400:]}")
-    else:
-        subprocess.run(cmd, check=True)
-    return out
+    return run_ytdlp(cmd, out, f"{yt_id} {start:.1f}-{end:.1f}", timeout_s)
+
+
+def download_full(yt_id: str, out: Path, max_height: int = 1080, timeout_s: float = 3600) -> Path:
+    """Download a whole video with yt-dlp's own downloader (8 parallel fragments). Much faster than a long section,
+    which goes through ffmpeg and gets throttled, and needs no cutting: frame 0 is YouTube second 0."""
+    out = Path(out)
+    out.parent.mkdir(parents=True, exist_ok=True)
+    cmd = [find_tool("yt-dlp"), f"https://www.youtube.com/watch?v={yt_id}",
+           "-f", f"bv*[height<={max_height}][vcodec^=avc1]+ba[ext=m4a]/b[height<={max_height}][ext=mp4]",
+           "-N", "8", "--merge-output-format", "mp4", "--ffmpeg-location", find_tool("ffmpeg"), "-o", str(out),
+           *auth_args()]
+    return run_ytdlp(cmd, out, yt_id, timeout_s)
+
+
+def run_ytdlp(cmd: list, out: Path, what: str, timeout_s: float | None = None) -> Path:
+    """Run a yt-dlp command with retries and backoff; RuntimeError with a readable reason if every try fails."""
+    cfg = download_config()
+    if timeout_s:
+        cfg["timeout_s"] = timeout_s          # long downloads need more than the per-clip default
+    n, wait = max(1, int(cfg["attempts"])), float(cfg["backoff_s"])
+    for attempt in range(1, n + 1):
+        try:
+            p = subprocess.run(cmd, capture_output=True, text=True, timeout=float(cfg["timeout_s"]))
+            code, log = p.returncode, p.stderr
+        except subprocess.TimeoutExpired:
+            code, log = 1, (f"timed out after {cfg['timeout_s']}s (if cookies come from Chrome on macOS, check for a "
+                            "Keychain prompt and click 'Always Allow')")
+        if not code and out.exists():
+            return out
+        err = log.strip()[-400:] or "yt-dlp wrote no file"
+        if BOT_CHECK in log:
+            err = ("YouTube BOT CHECK ('sign in to confirm you're not a bot'). Log in to YouTube in "
+                   f"{cfg['cookies_from_browser'] or 'a browser, then set cookies_from_browser in configs/download.json'} "
+                   "and run again. " + err)
+        if attempt < n:
+            print(f"  download attempt {attempt}/{n} failed for {what}; retrying in {wait:.0f}s: {err[:200]}",
+                  file=sys.stderr, flush=True)
+            time.sleep(wait)
+            wait *= 2
+    raise RuntimeError(f"yt-dlp failed after {n} attempts for {what}: {err}")
 
 
 def main():

@@ -65,6 +65,7 @@ import argparse
 import json
 import sys
 import time
+import traceback
 from pathlib import Path
 
 import cv2
@@ -89,6 +90,8 @@ NET_Y = 0.33   # feet below this fraction of frame height = near side of the net
 WRISTS = (9, 10)  # COCO left/right wrist
 SKELETON = [(5, 7), (7, 9), (6, 8), (8, 10), (5, 6), (5, 11), (6, 12), (11, 12), (11, 13), (13, 15),
             (12, 14), (14, 16), (0, 1), (0, 2), (1, 3), (2, 4), (0, 5), (0, 6)]
+COURT_FT = (20.0, 44.0)     # pickleball court: width, length (feet)
+CORNERS = None              # the video's 4 marked court corners (normalised), when cameras.json has them
 COURT_POLY = np.array([[0.320, 0.118], [0.6875, 0.118], [0.986, 1.0], [0.0, 1.0], [0.0, 0.88]], np.float32)
 
 
@@ -96,6 +99,23 @@ COURT_POLY = np.array([[0.320, 0.118], [0.6875, 0.118], [0.986, 1.0], [0.0, 1.0]
 # COURT_POLY, NET_Y and FAR_CROP above are the M2 defaults. Every video has its own camera, so process_game()
 # calls use_camera() which overwrites these three module globals from configs/cameras.json (keyed by YouTube id).
 CAMERA_CONFIG = REPO / "configs" / "cameras.json"
+
+
+COURT_GATE_FT = (-6.0, 26.0, -10.0, 54.0)     # x0, x1, y0, y1: where a player's feet can be, in court feet
+
+
+def _court_h(corners):
+    court = np.array([[0, 0], [COURT_FT[0], 0], [COURT_FT[0], COURT_FT[1]], [0, COURT_FT[1]]], np.float32)
+    return cv2.getPerspectiveTransform(np.array(corners, np.float32), court)
+
+
+def image_to_court(corners, pts):
+    """Normalised image points -> court feet (x 0..20 across, y 0 far baseline .. 44 near baseline)."""
+    return cv2.perspectiveTransform(np.array(pts, np.float32).reshape(-1, 1, 2), _court_h(corners))[:, 0]
+
+
+def court_to_image(corners, pts):
+    return cv2.perspectiveTransform(np.array(pts, np.float32).reshape(-1, 1, 2), np.linalg.inv(_court_h(corners)))[:, 0]
 
 
 def camera_from_corners(corners, margin_x=0.30, margin_y=0.12, to_bottom=True):
@@ -115,15 +135,18 @@ def camera_from_corners(corners, margin_x=0.30, margin_y=0.12, to_bottom=True):
     if to_bottom:
         poly[2:, 1] = 1.0                                       # near edge: players run past the near baseline, to the frame bottom
     poly = np.clip(poly, 0, 1)
-    far = c[:2]
-    fc = (max(far[:, 0].min() - 0.10, 0), max(far[:, 1].min() - 0.08, 0), min(far[:, 0].max() + 0.10, 1), min(net_y + 0.04, 1))
+    # far crop = bounding box of the far half (far baseline to the net), found in court coordinates so it also works when
+    # the camera looks from a corner; extra room above for the far players' heads
+    net_pts = court_to_image(corners, [[0, COURT_FT[1] / 2], [COURT_FT[0], COURT_FT[1] / 2]])
+    half = np.vstack([c[:2], net_pts])
+    fc = (max(half[:, 0].min() - 0.06, 0), max(c[:2, 1].min() - 0.12, 0), min(half[:, 0].max() + 0.06, 1), min(half[:, 1].max() + 0.04, 1))
     return poly.astype(np.float32), float(net_y), fc
 
 
 def use_camera(yt_id, cfg_path=None):
     """Set COURT_POLY / NET_Y / FAR_CROP for this video from configs/cameras.json. Returns a description, or None
     when the video has no entry (the caller should stop and ask for `scripts/mark_court.py`)."""
-    global COURT_POLY, NET_Y, FAR_CROP
+    global COURT_POLY, NET_Y, FAR_CROP, CORNERS
     cfg = json.loads(Path(cfg_path or CAMERA_CONFIG).read_text()) if Path(cfg_path or CAMERA_CONFIG).exists() else {}
     e = cfg.get(str(yt_id))
     if not e:
@@ -137,12 +160,16 @@ def use_camera(yt_id, cfg_path=None):
     if "poly" in e and "corners" in e:                          # explicit values win over derived ones
         poly = np.array(e["poly"], np.float32)
     COURT_POLY, NET_Y, FAR_CROP = poly, net, tuple(fc)
+    CORNERS = e.get("corners")
     return f"camera {yt_id} ({how}): net_y={NET_Y:.3f}, far_crop={tuple(round(v, 3) for v in FAR_CROP)}"
 
 
 # --------------------------------------------------------------------------- manifest
 def read_opt(path: Path):
     return pd.read_csv(path, low_memory=False) if path.exists() else None
+
+
+HAND_METHODS = ("frame", "tap", "tap_nosnap")      # tap_label.py: stepped frame, snapped tap, tap with no sound
 
 
 def build_manifest(game: str, pkl: Path, pre: float, post: float, csv_tol: float = 1.0,
@@ -162,7 +189,7 @@ def build_manifest(game: str, pkl: Path, pre: float, post: float, csv_tol: float
     # rallies whose csv times are confirmed by a hand label within csv_tol seconds
     confirmed = set()
     if taps is not None:
-        t = taps[taps.method.isin(["frame", "tap"]) & taps.contact_sec.notna()]
+        t = taps[taps.method.isin(HAND_METHODS) & taps.contact_sec.notna()]
         t = t.merge(csv_t.rename("csv_t"), left_on="shot_id", right_index=True)
         confirmed = set(t[(t.csv_t.notna()) & ((t.contact_sec - t.csv_t).abs() <= csv_tol)].rally_nbr)
 
@@ -171,7 +198,7 @@ def build_manifest(game: str, pkl: Path, pre: float, post: float, csv_tol: float
         sid, c, src, why = r.shot_id, np.nan, "", ""
         if tap is not None and sid in tap.index:
             m = tap.loc[sid]
-            if m.method not in ("frame", "tap") or pd.isna(m.contact_sec):
+            if m.method not in HAND_METHODS or pd.isna(m.contact_sec):
                 why = "annotator skipped (contact not visible)"
             else:
                 c, src = float(m.contact_sec), "tap_label"
@@ -259,16 +286,23 @@ def clip_seconds(path) -> float:
     return n / fps
 
 
+def frame_step(fps):
+    """Frames to advance per processed frame: 60 fps video is read at every other frame, matching the 30 fps games."""
+    return max(1, int(round(fps / DEFAULT_FPS)))
+
+
 def open_source(path, src_start, seek, fps_hint=DEFAULT_FPS):
     cap = cv2.VideoCapture(str(path))
     fps = cap.get(cv2.CAP_PROP_FPS) or fps_hint
     wh = (int(cap.get(cv2.CAP_PROP_FRAME_WIDTH)), int(cap.get(cv2.CAP_PROP_FRAME_HEIGHT)))
-    return cap, fps, wh
+    return cap, fps / frame_step(fps), wh          # the fps of the frames iter_frames yields
 
 
 def iter_frames(path, src_start, seek, t0, t1, fps_hint=DEFAULT_FPS):
     """Yield (t_youtube_s, frame) for frames with t0 <= t <= t1."""
-    cap, fps, _ = open_source(path, src_start, seek, fps_hint)
+    cap, _, _ = open_source(path, src_start, seek, fps_hint)
+    fps = cap.get(cv2.CAP_PROP_FPS) or fps_hint                     # native rate: index <-> time
+    step = frame_step(fps)
     i0 = max(0, int(round((t0 - src_start) * fps)))
     i1 = int(round((t1 - src_start) * fps))
     if seek:
@@ -278,7 +312,7 @@ def iter_frames(path, src_start, seek, t0, t1, fps_hint=DEFAULT_FPS):
         ok, frame = cap.read()
         if not ok:
             break
-        if idx >= i0:
+        if idx >= i0 and idx % step == 0:
             yield src_start + idx / fps, frame
         idx += 1
     cap.release()
@@ -369,6 +403,34 @@ def run_segment(model_path, device, path, src_start, seek, t0, t1, imgsz, conf, 
     return rows
 
 
+_FULL_CACHE = {}
+
+
+def segment_from_full_pose(pose_dir, t0, t1):
+    """Same rows as run_segment, but read from a whole-video pose run (scripts/run_full_pose.py) instead of re-running
+    pose: one continuous tracker for the whole video, so a player keeps one track id across shots."""
+    pose_dir = Path(pose_dir)
+    meta = json.loads((pose_dir / "meta.json").read_text())
+    fpc, fps = int(meta["frames_per_chunk"]), float(meta["fps"])
+    f0, f1 = max(0, int(np.floor(t0 * fps)) - 1), int(np.ceil(t1 * fps)) + 1
+    rows = []
+    for k in range(f0 // fpc, f1 // fpc + 1):
+        f = pose_dir / f"chunk_{k:04d}.npz"
+        if not f.exists():
+            raise FileNotFoundError(f"{f} missing: full pose does not cover t={t0:.1f}-{t1:.1f}s")
+        if k not in _FULL_CACHE:
+            if len(_FULL_CACHE) >= 3:
+                _FULL_CACHE.pop(next(iter(_FULL_CACHE)))
+            z = np.load(f)
+            _FULL_CACHE[k] = {n: z[n] for n in ("t", "track_id", "box", "box_conf", "kpts")}
+        z = _FULL_CACHE[k]
+        m = (z["t"] >= t0 - 1e-6) & (z["t"] <= t1 + 1e-6)
+        for t in np.unique(z["t"][m]):
+            j = np.flatnonzero(m & (z["t"] == t))
+            rows.append((float(t), z["track_id"][j], z["box"][j], z["box_conf"][j], z["kpts"][j]))
+    return rows
+
+
 def wrist_swing(tt, box, kp, contact, fps, rel=True):
     """Peak arm-swing speed (body-heights/s) in [contact-0.2, contact+0.1]; nan if not measurable.
 
@@ -421,7 +483,13 @@ def judge_shot(M, i, det, ftimes, wh, fps, a):
         if np.median(bx[:, 3] - bx[:, 1]) < a.min_person_px:
             continue
         feet = (float(np.median((bx[:, 0] + bx[:, 2]) / 2)), float(np.median(bx[:, 3])))
-        if not a.no_court_filter and cv2.pointPolygonTest(poly, feet, False) < 0:
+        if CORNERS is not None:                       # marked court: gate and side in court feet (any camera angle)
+            fx, fy = image_to_court(CORNERS, [[feet[0] / wh[0], feet[1] / wh[1]]])[0]
+            x0, x1, y0, y1 = COURT_GATE_FT
+            inside, near = x0 <= fx <= x1 and y0 <= fy <= y1, fy > COURT_FT[1] / 2
+        else:                                         # M2: hand-tuned polygon and horizontal net line
+            inside, near = cv2.pointPolygonTest(poly, feet, False) >= 0, feet[1] / wh[1] > NET_Y
+        if not a.no_court_filter and not inside:
             continue
         if mk.sum() >= a.persist * len(fr) and det["box_conf"][mk].mean() >= 0.5:
             n_players += 1
@@ -431,7 +499,7 @@ def judge_shot(M, i, det, ftimes, wh, fps, a):
                 and det["box_conf"][mk].mean() >= a.min_track_conf:
             o = np.argsort(det["t"][mk])
             sc = wrist_swing(det["t"][mk][o], bx[o], det["kpts"][mk][o], c, fps, rel=not a.abs_wrist)
-            cands.append((k, sc, "near" if feet[1] / wh[1] > NET_Y else "far"))
+            cands.append((k, sc, "near" if near else "far"))
     M.at[i, "n_players"] = n_players
     scored = sorted([x for x in cands if np.isfinite(x[1])], key=lambda x: -x[1])
     M.at[i, "n_unmeasured"] = len(cands) - len(scored)
@@ -459,6 +527,36 @@ def judge_shot(M, i, det, ftimes, wh, fps, a):
         M.at[i, "status"], M.at[i, "reason"] = "dropped", f"hitter ambiguous (best/runner-up swing {margin:.2f} < {a.min_margin})"
     else:
         M.at[i, "status"] = "ok"
+
+
+def add_court_positions(M, det, wh_of):
+    """For each kept shot: the hitter's feet at contact, in pixels and in court feet. Court frame: x = 0..20 from the
+    far-left sideline as seen on screen, y = 0 (far baseline) .. 44 (near baseline), net at y = 22. Feet = midpoint
+    of the two ankles when both are confident, else the bottom centre of the box; median over contact +/- 0.1 s."""
+    for c in ("hitter_feet_x_px", "hitter_feet_y_px", "hitter_court_x_ft", "hitter_court_y_ft"):
+        M[c] = np.nan
+    M["feet_source"] = ""
+    if CORNERS is None:
+        return
+    court = np.array([[0, 0], [COURT_FT[0], 0], [COURT_FT[0], COURT_FT[1]], [0, COURT_FT[1]]], np.float32)
+    for i in M.index[M.status == "ok"]:
+        key = int(M.at[i, "span_id"])
+        m = (det["span_id"] == key) & (det["track_id"] == int(M.at[i, "hitter_track_id"])) \
+            & (np.abs(det["t"] - M.at[i, "contact_sec"]) <= 0.1)
+        if not m.any():
+            continue
+        pts, ankles = [], 0
+        for box, kp in zip(det["box"][m], det["kpts"][m]):
+            if (kp[15:17, 2] >= 0.3).all():
+                pts.append(kp[15:17, :2].mean(0)); ankles += 1
+            else:
+                pts.append([(box[0] + box[2]) / 2, box[3]])
+        px = np.median(np.array(pts, np.float64), axis=0)
+        H = cv2.getPerspectiveTransform((np.array(CORNERS) * np.array(wh_of[key])).astype(np.float32), court)
+        ft = cv2.perspectiveTransform(px.reshape(1, 1, 2).astype(np.float32), H)[0, 0]
+        M.at[i, "hitter_feet_x_px"], M.at[i, "hitter_feet_y_px"] = round(float(px[0]), 1), round(float(px[1]), 1)
+        M.at[i, "hitter_court_x_ft"], M.at[i, "hitter_court_y_ft"] = round(float(ft[0]), 2), round(float(ft[1]), 2)
+        M.at[i, "feet_source"] = "ankles" if ankles * 2 >= len(pts) else "box bottom"
 
 
 def apply_rally_parity(M, a):
@@ -505,6 +603,34 @@ def apply_rally_parity(M, a):
             else:
                 M.at[i, "status"], M.at[i, "reason"] = "ok", ""
     return n_rallies, n_amb
+
+
+def apply_known_sides(M, a, sides):
+    """Hitter side given per shot (a verified near/far label, e.g. pkl/verified/G35_shots.csv) instead of inferred from
+    swings. Same hitter choice and the same drop rules as apply_rally_parity, for the given side's players."""
+    n = 0
+    for i in M.index[M.selected]:
+        side = sides.get(str(M.at[i, "shot_id"]))
+        if side not in ("near", "far") or M.at[i, "status"] not in ("ok", "dropped") \
+                or "camera cut" in str(M.at[i, "reason"]) or "video unavailable" in str(M.at[i, "reason"]) \
+                or (pd.isna(M.at[i, "near_swing"]) and pd.isna(M.at[i, "far_swing"]) and M.at[i, "status"] == "dropped"
+                    and "not found" in str(M.at[i, "reason"]) and "no court player" in str(M.at[i, "reason"])):
+            continue
+        M.at[i, "side_source"], M.at[i, "hitter_side"] = "given side", side
+        M.at[i, "hitter_track_id"], M.at[i, "hitter_swing"], M.at[i, "hitter_margin"] = \
+            M.at[i, f"{side}_track"], M.at[i, f"{side}_swing"], M.at[i, f"{side}_margin"]
+        if pd.isna(M.at[i, "hitter_swing"]):
+            M.at[i, "status"], M.at[i, "reason"] = "dropped", f"hitter not found (no measurable {side}-side player)"
+        elif M.at[i, "hitter_swing"] < a.min_swing_parity:
+            M.at[i, "status"], M.at[i, "reason"] = "dropped", \
+                f"hitter not found (no clear swing on the {side} side, peak {M.at[i, 'hitter_swing']:.1f})"
+        elif M.at[i, "hitter_margin"] < a.min_margin:
+            M.at[i, "status"], M.at[i, "reason"] = "dropped", \
+                f"hitter ambiguous (teammates' swings within {M.at[i, 'hitter_margin']:.2f}x)"
+        else:
+            M.at[i, "status"], M.at[i, "reason"] = "ok", ""
+        n += 1
+    return n
 
 
 def render_overlay(path, src_start, seek, det, row, wh, out, fps):
@@ -584,9 +710,19 @@ def process_game(game, a, games_df):
     yt = row0.youtube_id
     local = a.video
     fs = 0.0
-    if local:
+    if a.video_dir:                                  # one pre-downloaded section per game (prefetch_videos.py)
+        meta = Path(a.video_dir) / f"{game}.json"
+        if not meta.exists():
+            raise FileNotFoundError(f"no verified video for {game} in {a.video_dir}; run scripts/prefetch_videos.py")
+        meta = json.loads(meta.read_text())
+        local = meta["video"]
+        if not Path(local).exists() or meta["youtube_id"] != yt:
+            raise ValueError(f"{local} is missing or is not video {yt} (games.csv)")
+        fs = float(meta["start"])
+    elif local:
         fs = a.file_start if a.file_start is not None else \
             float(pd.to_numeric(row0.get("file_start_sec"), errors="coerce") or 0.0)
+    if local:
         print(f"  local video {local}, starts at YouTube t={fs}s")
     cache = DATA / "shots" / game
 
@@ -598,61 +734,114 @@ def process_game(game, a, games_df):
     T, SP, TID, BOX, CF, KP = [], [], [], [], [], []
     src_of, wh_of, fps_of, ftimes_of = {}, {}, {}, {}
     device, t_run, seg_id = None, time.time(), 0
+    parts = out / "spans"; parts.mkdir(exist_ok=True)
+    n_resumed = n_failed = 0
     for s in spans:
-        if local:
-            path, src_start, seek = Path(local), fs, True
-        else:
-            src_start = round(max(0.0, s["t0"] - 0.5), 2)  # yt-dlp cuts at the 2-decimal start
-            end = round(s["t1"] + 0.5, 2)
-            path, seek = cache / f"span{s['id']:03d}_{src_start:.2f}_{end:.2f}.mp4", False
-            legacy = cache / f"span{s['id']:03d}_{src_start:.2f}.mp4"   # older naming: reuse only if it covers the span
-            if not path.exists() and legacy.exists() and clip_seconds(legacy) >= end - src_start - 0.15:
-                path = legacy
-            if not path.exists():
-                if a.rescore:
-                    sys.exit(f"--rescore needs cached clip {path}")
-                try:
-                    GG.download_section(yt, src_start, s["t1"] + 0.5, path, a.max_height)
-                except RuntimeError as e:
-                    print(f"  span {s['id']}: {e}")
-                    for i in s["idx"]:
-                        M.at[i, "status"], M.at[i, "reason"] = "dropped", "video unavailable (download failed)"
+        shot_ids = [str(M.at[i, "shot_id"]) for i in s["idx"]]
+        sig = json.dumps(dict(shots=shot_ids, t=[round(float(s["t0"]), 3), round(float(s["t1"]), 3)], model=a.model,
+                              imgsz=a.imgsz, conf=a.conf, far_crop=not a.no_far_crop, camera=desc,
+                              **({"full_pose": str(a.full_pose)} if a.full_pose else {})), sort_keys=True)   # old keys unchanged
+        part = parts / f"{shot_ids[0]}.npz"
+        try:
+            if part.exists() and not a.rescore:
+                z = np.load(part)
+                info = json.loads(str(z["info"]))
+                if info["sig"] == sig:
+                    src = tuple(info["src"])
+                    for g in info["segments"]:
+                        key, seg_id = seg_id, seg_id + 1
+                        for sid, lo, hi, trimmed in g["shots"]:
+                            i = s["idx"][shot_ids.index(sid)]
+                            M.at[i, "span_id"], M.at[i, "win_start_used"], M.at[i, "win_end_used"] = key, lo, hi
+                            M.at[i, "cut_trimmed"] = trimmed
+                        src_of[key], wh_of[key], fps_of[key], ftimes_of[key] = src, tuple(info["wh"]), info["fps"], info["ftimes"]
+                        m = z["seg"] == g["local"]
+                        T.append(z["t"][m]); SP.append(np.full(int(m.sum()), key)); TID.append(z["track_id"][m])
+                        BOX.append(z["box"][m]); CF.append(z["box_conf"][m]); KP.append(z["kpts"][m])
+                    n_resumed += 1
                     continue
-        cuts, ftimes, fps, wh = scan_span(path, src_start, seek, s["t0"], s["t1"], a.cut_thresh)
-        groups = {}
-        for i in s["idx"]:
-            c = M.at[i, "contact_sec"]
-            lo_b = max([x for x in cuts if x <= c], default=-np.inf)
-            hi_b = min([x for x in cuts if x > c], default=np.inf)
-            M.at[i, "win_start_used"] = max(M.at[i, "win_start"], lo_b)
-            M.at[i, "win_end_used"] = min(M.at[i, "win_end"], hi_b - 1.0 / fps)
-            M.at[i, "cut_trimmed"] = bool(lo_b > -np.inf or hi_b < np.inf)
-            groups.setdefault((lo_b, hi_b), []).append(i)
-        for idxs in groups.values():
-            if a.rescore:
-                key = s["id"]
+            if local:
+                path, src_start, seek = Path(local), fs, True
             else:
-                key, seg_id = seg_id, seg_id + 1
-            for i in idxs:
-                M.at[i, "span_id"] = key
-            src_of[key], wh_of[key], fps_of[key], ftimes_of[key] = (path, src_start, seek), wh, fps, ftimes
-            # a shot too close to a cut will be dropped by judge_shot, so don't spend pose time on it
-            ok_idx = [i for i in idxs if M.at[i, "contact_sec"] - M.at[i, "win_start_used"] >= a.min_pre
-                      and M.at[i, "win_end_used"] - M.at[i, "contact_sec"] >= a.min_post]
-            if a.rescore or not ok_idx:
-                continue
-            if device is None:
-                device = RP.choose_device(a.device, a.model, path)
-                print(f"  pose device: {device}")
-            t0_ = min(M.at[i, "win_start_used"] for i in ok_idx)
-            t1_ = max(M.at[i, "win_end_used"] for i in ok_idx)
-            for t, tid, bx, cf, kp in run_segment(a.model, device, path, src_start, seek, t0_, t1_, a.imgsz, a.conf,
-                                         far_crop=not a.no_far_crop):
-                n = len(tid)
-                T.append(np.full(n, t)); SP.append(np.full(n, key)); TID.append(tid)
-                BOX.append(bx); CF.append(cf); KP.append(kp)
+                src_start = round(max(0.0, s["t0"] - 0.5), 2)  # yt-dlp cuts at the 2-decimal start
+                end = round(s["t1"] + 0.5, 2)
+                path, seek = cache / f"span{s['id']:03d}_{src_start:.2f}_{end:.2f}.mp4", False
+                other = sorted(cache.glob(f"span*_{src_start:.2f}_{end:.2f}.mp4"))   # same times, different span number
+                if not path.exists() and other:
+                    path = other[0]
+                legacy = cache / f"span{s['id']:03d}_{src_start:.2f}.mp4"   # older naming: reuse only if it covers the span
+                if not path.exists() and legacy.exists() and clip_seconds(legacy) >= end - src_start - 0.15:
+                    path = legacy
+                if not path.exists():
+                    if a.rescore:
+                        sys.exit(f"--rescore needs cached clip {path}")
+                    GG.download_section(yt, src_start, s["t1"] + 0.5, path, a.max_height)
+            cuts, ftimes, fps, wh = scan_span(path, src_start, seek, s["t0"], s["t1"], a.cut_thresh)
+            groups = {}
+            for i in s["idx"]:
+                c = M.at[i, "contact_sec"]
+                lo_b = max([x for x in cuts if x <= c], default=-np.inf)
+                hi_b = min([x for x in cuts if x > c], default=np.inf)
+                M.at[i, "win_start_used"] = max(M.at[i, "win_start"], lo_b)
+                M.at[i, "win_end_used"] = min(M.at[i, "win_end"], hi_b - 1.0 / fps)
+                M.at[i, "cut_trimmed"] = bool(lo_b > -np.inf or hi_b < np.inf)
+                groups.setdefault((lo_b, hi_b), []).append(i)
+            segments, rows = [], []
+            for local_k, idxs in enumerate(groups.values()):
+                if a.rescore:
+                    key = s["id"]
+                else:
+                    key, seg_id = seg_id, seg_id + 1
+                for i in idxs:
+                    M.at[i, "span_id"] = key
+                segments.append(dict(local=local_k, shots=[[str(M.at[i, "shot_id"]), float(M.at[i, "win_start_used"]),
+                                     float(M.at[i, "win_end_used"]), bool(M.at[i, "cut_trimmed"])] for i in idxs]))
+                src_of[key], wh_of[key], fps_of[key], ftimes_of[key] = (str(path), src_start, seek), wh, fps, ftimes
+                # a shot too close to a cut will be dropped by judge_shot, so don't spend pose time on it
+                ok_idx = [i for i in idxs if M.at[i, "contact_sec"] - M.at[i, "win_start_used"] >= a.min_pre
+                          and M.at[i, "win_end_used"] - M.at[i, "contact_sec"] >= a.min_post]
+                if a.rescore or not ok_idx:
+                    continue
+                if device is None and not a.full_pose:
+                    device = RP.choose_device(a.device, a.model, path)
+                    print(f"  pose device: {device}")
+                t0_ = min(M.at[i, "win_start_used"] for i in ok_idx)
+                t1_ = max(M.at[i, "win_end_used"] for i in ok_idx)
+                seg_rows = (segment_from_full_pose(a.full_pose, t0_, t1_) if a.full_pose else
+                            run_segment(a.model, device, path, src_start, seek, t0_, t1_, a.imgsz, a.conf,
+                                        far_crop=not a.no_far_crop))
+                for t, tid, bx, cf, kp in seg_rows:
+                    n = len(tid)
+                    T.append(np.full(n, t)); SP.append(np.full(n, key)); TID.append(tid)
+                    BOX.append(bx); CF.append(cf); KP.append(kp)
+                    rows.append((local_k, t, tid, bx, cf, kp))
+            if not a.rescore:                      # checkpoint: written to a temp name first, so it is never half a file
+                cat = lambda xs, shape: np.concatenate(xs) if xs else np.zeros(shape)
+                tmp = parts / f"{shot_ids[0]}.tmp.npz"
+                np.savez_compressed(
+                    tmp, info=json.dumps(dict(sig=sig, src=[str(path), float(src_start), bool(seek)], wh=list(wh),
+                                              fps=float(fps), ftimes=[float(x) for x in ftimes], segments=segments)),
+                    seg=cat([np.full(len(r[2]), r[0]) for r in rows], (0,)), t=cat([np.full(len(r[2]), r[1]) for r in rows], (0,)),
+                    track_id=cat([r[2] for r in rows], (0,)), box=cat([r[3] for r in rows], (0, 4)),
+                    box_conf=cat([r[4] for r in rows], (0,)), kpts=cat([r[5] for r in rows], (0, 17, 3)))
+                tmp.replace(part)
+        except KeyboardInterrupt:
+            raise
+        except Exception as e:                     # one bad span must not lose the game
+            n_failed += 1
+            print(f"  span {s['id'] + 1}/{len(spans)} FAILED: {type(e).__name__}: {e}", flush=True)
+            for i in s["idx"]:
+                M.at[i, "status"] = "dropped"
+                M.at[i, "reason"] = "video unavailable (download failed)" if "yt-dlp" in str(e) else \
+                    f"processing error ({type(e).__name__})"
+            continue
         print(f"  span {s['id'] + 1}/{len(spans)} done ({len(cuts)} cuts, {(time.time() - t_run) / 60:.1f} min elapsed)",
               flush=True)
+    if n_resumed:
+        print(f"  resumed {n_resumed} finished spans from {parts}")
+    summary["spans_failed"] = n_failed
+    if a.pose_only:                                 # checkpoints only; judging and outputs come from a later full call
+        return summary
 
     if not a.rescore:
         cat = lambda xs, shape: np.concatenate(xs) if xs else np.zeros(shape)
@@ -668,9 +857,14 @@ def process_game(game, a, games_df):
         sd = {k: v[det["span_id"] == key] for k, v in det.items()}
         judge_shot(M, i, sd, ftimes_of[key], wh_of[key], fps_of[key], a)
 
-    if a.rally_parity:
+    if a.side_csv:
+        sc = pd.read_csv(a.side_csv, low_memory=False)
+        n_given = apply_known_sides(M, a, dict(zip(sc.shot_id.astype(str), sc.hitter_side)))
+        print(f"  hitter side given for {n_given} shots from {a.side_csv}; rally parity not used")
+    elif a.rally_parity:
         nr, na = apply_rally_parity(M, a)
         print(f"  rally parity: {nr} rallies, {na} too ambiguous to assign a side")
+    add_court_positions(M, det, wh_of)
     sel = M[mask]
     # overlays: a mix of kept and dropped shots, evenly spaced
     for status in ("ok", "dropped"):
@@ -695,7 +889,7 @@ def process_game(game, a, games_df):
     return summary
 
 
-def main():
+def build_parser():
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     ap.add_argument("--game", nargs="+", required=True)
     ap.add_argument("--pkl", default=str(REPO / "pkl"))
@@ -705,6 +899,14 @@ def main():
     ap.add_argument("--pre", type=float, default=1.0, help="seconds before contact")
     ap.add_argument("--post", type=float, default=0.5, help="seconds after contact")
     ap.add_argument("--csv-tol", type=float, default=1.0, help="max |hand label - shots.csv| to trust a csv rally")
+    ap.add_argument("--video-dir", help="folder of <game>.mp4 + <game>.json from prefetch_videos.py (no downloading)")
+    ap.add_argument("--resume", action=argparse.BooleanOptionalAction, default=True,
+                    help="skip finished games (finished spans are always reused from <game>/spans/)")
+    ap.add_argument("--full-pose", help="folder from run_full_pose.py (one game, whole video): read detections from it "
+                    "instead of running pose per span. Frame timing and camera must match the folder's meta.json")
+    ap.add_argument("--side-csv", help="csv with shot_id,hitter_side (near/far) for this game; replaces the rally-parity guess")
+    ap.add_argument("--pose-only", action="store_true", help="run pose and write span checkpoints, nothing else")
+    ap.add_argument("--log", help="append one line per finished/failed game to this file")
     ap.add_argument("--video", help="local mp4 of the whole match instead of downloading each window")
     ap.add_argument("--file-start", type=float, help="YouTube s where --video starts (default: games.csv)")
     ap.add_argument("--max-height", type=int, default=1080)
@@ -738,10 +940,43 @@ def main():
     ap.add_argument("--persist", type=float, default=0.7, help="fraction of window frames a player track must cover")
     ap.add_argument("--overlays", type=int, default=3, help="overlay videos per game, for each of ok and dropped shots")
     ap.add_argument("--dry-run", action="store_true", help="manifest + counts only, no video or pose")
-    a = ap.parse_args()
+    return ap
+
+
+def main():
+    a = build_parser().parse_args()
 
     games_df = pd.read_csv(Path(a.pkl) / "games.csv")
-    results = [process_game(g, a, games_df) for g in a.game]
+    def log(line):
+        if a.log:
+            with open(a.log, "a") as f:
+                f.write(f"{time.strftime('%Y-%m-%d %H:%M:%S')} {line}\n")
+
+    results = []
+    for g in a.game:
+        done = Path(a.out_dir) / g / "DONE"
+        want = f"{a.sample} {a.rallies} {a.rally_shots}"
+        if a.resume and done.exists() and done.read_text() == want:
+            print(f"\n=== {g}: already finished, skipping ===")
+            log(f"{g} already finished, skipped")
+            continue
+        done.unlink(missing_ok=True)
+        try:
+            res = process_game(g, a, games_df)
+            if "skipped" in res:
+                log(f"{g} SKIPPED: {res['skipped']}")
+            else:
+                log(f"{g} OK kept {res.get('processed_ok', 0)}/{res['selected']} spans_failed={res.get('spans_failed', 0)} "
+                    f"minutes={res.get('minutes', 0)} dropped={res.get('dropped_after_pose', {})}")
+                if not a.dry_run and not a.pose_only and not res.get("spans_failed"):
+                    done.write_text(want)
+        except KeyboardInterrupt:
+            raise
+        except BaseException as e:                  # includes sys.exit() inside a game
+            traceback.print_exc()
+            res = {"game": g, "failed": f"{type(e).__name__}: {e}"}
+            log(f"{g} FAILED: {res['failed']}")
+        results.append(res)
     print("\nSUMMARY")
     for s in results:
         print(json.dumps(s, default=int))

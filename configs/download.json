@@ -1,0 +1,7 @@
+{
+  "_help": "yt-dlp settings used by scripts/get_game.py. cookies_from_browser: browser whose YouTube login yt-dlp borrows ('chrome', 'safari', 'firefox', or '' for none). attempts: tries per section. backoff_s: wait before the 2nd try, doubled after each further failure. timeout_s: give up on one try after this long.",
+  "cookies_from_browser": "chrome",
+  "attempts": 4,
+  "backoff_s": 20,
+  "timeout_s": 300
+}
