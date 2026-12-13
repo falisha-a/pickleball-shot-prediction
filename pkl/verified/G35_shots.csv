@@ -1,0 +1,605 @@
+shot_id,game_id,rally_nbr,shot_nbr,player_id,hitter_side,shot_type,loc_x,loc_y,contact_sec,align_method,serve_return_hand_set,usable,reason
+S16190,G35,1,1,P23,near,SE,8.27,20.16,8.391,pop,0,0,cut at frame edge
+S16191,G35,1,2,P54,far,R,1.99,22.11,9.662,pop,0,0,hitter not in frame
+S16192,G35,1,3,P53,near,tsDrv,16.33,22.55,11.172,pop,0,0,hitter not in frame
+S16193,G35,1,4,P54,far,O,8.57,7.02,11.729,pop,0,1,
+S16194,G35,1,5,P53,near,O,17.08,18.97,12.397,pop,0,0,cut at frame edge
+S16195,G35,1,6,P54,far,O,14.69,8.36,12.989,pop,0,0,hitter not in frame
+S16196,G35,1,7,P23,near,O,1.84,7.02,13.534,pop,0,1,
+S16198,G35,2,1,P54,far,SE,8.42,21.66,23.385,pop,0,0,hitter not in frame
+S16199,G35,2,2,P23,near,R,3.34,21.96,24.68,pop,0,0,cut at frame edge
+S16200,G35,2,3,P55,far,tsDrv,4.83,21.66,25.684,pop,0,0,hitter not in frame
+S16201,G35,2,4,P23,near,O,6.77,5.83,26.735,pop,0,1,
+S16202,G35,2,5,P55,far,O,5.13,15.09,27.519,pop,0,0,hitter not in frame
+S16203,G35,2,6,P53,near,O,14.69,5.97,28.534,pop,0,1,
+S16204,G35,2,7,P55,far,O,7.82,13.14,29.016,pop,0,0,hitter not in frame
+S16206,G35,3,1,P55,far,SE,13.64,21.51,44.521,pop,0,0,hitter not in frame
+S16207,G35,3,2,P53,near,R,18.57,22.7,46.466,pop,0,0,hitter not in frame
+S16208,G35,3,3,P54,far,tsDrp,17.23,22.7,48.033,pop,0,0,hitter not in frame
+S16209,G35,3,4,P53,near,D,19.47,8.96,49.525,pop,0,1,
+S16210,G35,3,5,P54,far,D,17.83,7.62,50.672,interp,0,0,hitter not in frame
+S16211,G35,3,6,P53,near,D,18.42,6.12,51.696,interp,0,1,
+S16212,G35,3,7,P55,far,D,4.38,7.62,52.724,interp,0,0,hitter not in frame
+S16214,G35,4,1,P23,near,SE,7.67,20.76,62.87,frame,1,1,
+S16215,G35,4,2,P54,far,R,1.55,22.7,64.131,pop,1,0,hitter not in frame
+S16216,G35,4,3,P23,near,tsDrp,9.31,18.37,65.559,pop,1,1,
+S16217,G35,4,4,P54,far,D,9.61,6.87,66.963,interp,1,0,hitter not in frame
+S16218,G35,4,5,P23,near,D,-1.44,5.83,68.734,pop,1,1,
+S16219,G35,4,6,P54,far,D,10.81,7.47,69.645,interp,1,0,hitter not in frame
+S16220,G35,4,7,P53,near,D,16.78,6.27,70.493,pop,1,1,
+S16221,G35,4,8,P54,far,D,6.33,6.87,71.178,interp,1,0,hitter not in frame
+S16222,G35,4,9,P23,near,D,5.43,5.83,71.869,pop,1,1,
+S16223,G35,4,10,P54,far,O,6.33,7.47,72.636,interp,1,0,hitter not in frame
+S16224,G35,4,11,P23,near,O,6.62,5.68,73.134,pop,1,1,
+S16225,G35,4,12,P54,far,O,7.97,8.96,73.74,interp,1,0,hitter not in frame
+S16226,G35,4,13,P23,near,O,6.03,5.97,74.202,pop,1,1,
+S16228,G35,5,1,P23,near,SE,13.5,20.46,99.471,pop,0,1,
+S16229,G35,5,2,P55,far,R,13.79,23.6,102.414,pop,0,0,hitter not in frame
+S16230,G35,5,3,P23,near,tsDrv,3.19,20.16,103.721,pop,0,0,hitter not in frame
+S16232,G35,6,1,P53,near,SE,6.33,20.61,114.947,frame,1,1,
+S16233,G35,6,2,P54,far,R,6.62,23.15,116.1,frame,1,0,hitter not in frame
+S16234,G35,6,3,P23,near,tsDrp,6.62,23.0,117.645,interp,1,0,cut at frame edge
+S16235,G35,6,4,P54,far,O,11.26,7.77,118.325,interp,1,0,hitter not in frame
+S16236,G35,6,5,P23,near,O,5.73,18.07,119.335,interp,1,0,cut at frame edge
+S16237,G35,6,6,P54,far,D,11.7,7.02,120.195,pop,1,0,hitter not in frame
+S16238,G35,6,7,P23,near,D,1.25,8.51,121.321,interp,1,1,
+S16239,G35,6,8,P55,far,D,5.58,7.77,122.42,interp,1,0,hitter not in frame
+S16240,G35,6,9,P23,near,D,0.65,7.17,123.74,interp,1,1,
+S16241,G35,6,10,P55,far,D,1.55,8.51,125.346,interp,1,1,
+S16242,G35,6,11,P23,near,D,3.34,6.57,126.453,pop,1,1,
+S16243,G35,6,12,P55,far,D,-0.25,8.22,127.464,interp,1,1,
+S16244,G35,6,13,P53,near,O,10.81,5.97,128.496,pop,1,1,
+S16245,G35,6,14,P54,far,O,7.67,10.9,128.943,pop,1,0,timing doubtful
+S16246,G35,6,15,P23,near,O,5.43,7.02,129.413,pop,1,1,
+S16247,G35,6,16,P54,far,O,11.85,10.01,129.733,pop,1,0,timing doubtful
+S16248,G35,6,17,P53,near,O,15.29,6.42,130.426,interp,1,1,
+S16249,G35,6,18,P54,far,O,5.58,11.95,131.068,pop,1,0,hitter not in frame
+S16250,G35,6,19,P23,near,O,1.55,5.38,132.571,pop,1,1,
+S16251,G35,6,20,P54,far,O,16.63,9.26,132.984,pop,1,0,timing doubtful
+S16252,G35,6,21,P23,near,O,4.09,9.26,133.367,pop,1,0,timing doubtful
+S16253,G35,6,22,P54,far,O,13.2,10.31,133.915,interp,1,0,timing doubtful
+S16254,G35,6,23,P53,near,O,12.3,6.87,134.431,interp,1,1,
+S16256,G35,7,1,P54,far,SE,7.52,22.26,145.302,frame,1,0,hitter not in frame
+S16257,G35,7,2,P53,near,R,1.55,24.05,146.908,interp,1,0,cut at frame edge
+S16258,G35,7,3,P54,far,tsDrp,5.43,11.65,148.912,pop,1,0,hitter not in frame
+S16259,G35,7,4,P53,near,O,18.57,6.42,149.953,interp,1,1,
+S16261,G35,8,1,P55,far,SE,11.7,22.11,161.718,frame,1,0,hitter not in frame
+S16262,G35,8,2,P23,near,R,17.38,22.7,163.907,pop,1,0,cut at frame edge
+S16263,G35,8,3,P55,far,tsDrv,1.84,22.7,166.774,pop,1,0,hitter not in frame
+S16265,G35,9,1,P55,far,SE,5.28,21.81,177.972,pop,0,0,hitter not in frame
+S16266,G35,9,2,P53,near,R,0.05,20.46,178.878,pop,0,0,hitter not in frame
+S16267,G35,9,3,P54,far,tsDrv,11.85,21.36,180.683,interp,0,0,hitter not in frame
+S16268,G35,9,4,P53,near,O,10.51,5.97,181.409,pop,0,1,
+S16269,G35,9,5,P54,far,O,13.64,18.52,182.459,pop,0,0,hitter not in frame
+S16270,G35,9,6,P53,near,D,12.15,9.26,183.826,interp,0,1,
+S16271,G35,9,7,P54,far,D,17.83,7.62,185.005,interp,0,0,hitter not in frame
+S16272,G35,9,8,P53,near,D,21.26,6.27,186.345,interp,0,1,
+S16273,G35,9,9,P55,far,O,5.88,7.92,187.4,pop,0,0,hitter not in frame
+S16275,G35,10,1,P53,near,SE,7.22,20.91,200.339,pop,0,1,
+S16276,G35,10,2,P55,far,R,8.42,21.66,201.413,pop,0,0,hitter not in frame
+S16277,G35,10,3,P53,near,tsDrv,11.7,17.18,202.91,pop,0,1,
+S16278,G35,10,4,P54,far,O,7.07,6.12,203.671,pop,0,0,hitter not in frame
+S16279,G35,10,5,P23,near,O,6.48,11.95,204.414,pop,0,1,
+S16280,G35,10,6,P54,far,O,8.27,7.62,205.165,interp,0,0,hitter not in frame
+S16281,G35,10,7,P23,near,O,3.79,13.89,205.563,interp,0,0,timing doubtful
+S16282,G35,10,8,P54,far,O,14.84,5.97,206.144,pop,0,1,
+S16283,G35,10,9,P53,near,O,13.35,6.12,206.893,pop,0,1,
+S16284,G35,10,10,P55,far,O,4.09,7.92,207.299,pop,0,0,timing doubtful
+S16285,G35,10,11,P53,near,O,10.06,6.57,207.792,pop,0,0,timing doubtful
+S16286,G35,10,12,P54,far,O,13.35,8.66,208.141,pop,0,0,timing doubtful
+S16287,G35,10,13,P23,near,O,7.07,7.62,208.53,interp,0,0,timing doubtful
+S16288,G35,10,14,P54,far,L,13.2,11.5,209.041,pop,0,0,timing doubtful
+S16289,G35,10,15,P53,near,O,13.5,7.92,209.575,interp,0,0,timing doubtful
+S16290,G35,10,16,P54,far,O,11.26,17.03,210.579,pop,0,0,hitter not in frame
+S16291,G35,10,17,P53,near,O,14.24,4.18,211.212,pop,0,1,
+S16292,G35,10,18,P55,far,L,3.49,22.41,212.767,pop,0,0,hitter not in frame
+S16293,G35,10,19,P53,near,O,11.4,7.17,214.056,pop,0,1,
+S16295,G35,11,1,P23,near,SE,13.94,20.61,227.558,pop,0,1,
+S16296,G35,11,2,P54,far,R,15.74,23.3,228.934,pop,0,0,hitter not in frame
+S16297,G35,11,3,P53,near,tsDrv,13.64,20.91,230.449,pop,0,0,cut at frame edge
+S16298,G35,11,4,P54,far,O,8.42,8.81,230.972,pop,0,1,
+S16299,G35,11,5,P23,near,O,6.18,15.24,231.632,interp,0,1,
+S16300,G35,12,1,P55,far,SE,4.53,21.81,241.972,pop,1,0,hitter not in frame
+S16301,G35,12,2,P53,near,R,0.5,23.6,243.331,frame,1,0,cut at frame edge
+S16302,G35,12,3,P54,far,tsDrp,18.13,21.51,243.882,pop,1,0,hitter not in frame
+S16303,G35,12,4,P53,near,O,8.12,6.42,245.148,pop,1,1,
+S16305,G35,13,1,P54,far,SE,11.7,21.96,273.412,frame,1,0,hitter not in frame
+S16306,G35,13,2,P23,near,R,14.69,21.81,274.678,frame,1,1,
+S16307,G35,13,3,P55,far,tsDrv,5.13,19.42,275.978,frame,1,0,unverified time
+S16308,G35,13,4,P23,near,O,7.22,5.83,275.978,interp,1,0,unverified time
+S16309,G35,13,5,P54,far,O,5.73,15.68,275.978,pop,1,0,unverified time
+S16310,G35,13,6,P23,near,D,0.8,6.42,276.982,pop,1,0,timing doubtful
+S16311,G35,13,7,P55,far,D,3.94,7.47,278.393,pop,1,1,
+S16312,G35,13,8,P23,near,D,4.09,5.97,279.495,interp,1,1,
+S16313,G35,13,9,P54,far,D,8.12,8.22,280.715,pop,1,0,hitter not in frame
+S16314,G35,13,10,P53,near,D,15.89,6.27,281.51,pop,1,1,
+S16315,G35,13,11,P55,far,D,3.79,2.24,282.567,pop,1,1,
+S16316,G35,13,12,P23,near,D,2.74,6.57,283.873,pop,1,1,
+S16317,G35,13,13,P55,far,D,3.94,7.47,285.144,pop,1,0,hitter not in frame
+S16318,G35,13,14,P23,near,D,-1.29,5.23,286.183,pop,1,1,
+S16319,G35,13,15,P55,far,O,4.23,7.17,287.408,pop,1,0,hitter not in frame
+S16321,G35,14,1,P53,near,SE,8.57,20.61,312.985,pop,0,1,
+S16322,G35,14,2,P55,far,R,4.09,21.81,314.105,pop,0,0,hitter not in frame
+S16323,G35,14,3,P53,near,tsDrp,12.15,19.72,315.945,pop,0,1,
+S16324,G35,14,4,P54,far,D,14.24,7.32,316.74,pop,0,1,
+S16325,G35,14,5,P53,near,O,22.91,8.07,318.215,pop,0,1,
+S16327,G35,15,1,P53,near,SE,16.48,20.76,334.393,pop,0,0,cut at frame edge
+S16328,G35,15,2,P54,far,R,15.14,22.7,335.113,pop,0,0,hitter not in frame
+S16329,G35,15,3,P53,near,tsDrp,20.07,23.9,336.443,pop,0,0,hitter not in frame
+S16330,G35,15,4,P55,far,O,4.09,6.87,337.174,pop,0,1,
+S16331,G35,15,5,P23,near,O,3.34,14.94,337.952,interp,0,1,
+S16332,G35,15,6,P54,far,O,11.26,7.62,338.9,interp,0,0,hitter not in frame
+S16333,G35,15,7,P53,near,O,7.97,7.62,339.717,pop,0,1,
+S16335,G35,16,1,P23,near,SE,7.22,20.61,348.024,pop,0,0,cut at frame edge
+S16336,G35,16,2,P55,far,R,3.94,23.15,349.603,pop,0,0,hitter not in frame
+S16338,G35,17,1,P23,near,SE,13.05,20.91,361.776,pop,0,0,cut at frame edge
+S16339,G35,17,2,P54,far,R,14.99,22.11,363.105,interp,0,0,hitter not in frame
+S16340,G35,17,3,P53,near,tsDrp,15.89,21.81,364.643,pop,0,0,hitter not in frame
+S16341,G35,17,4,P54,far,D,16.93,8.51,365.822,pop,0,0,hitter not in frame
+S16342,G35,17,5,P53,near,D,14.39,5.83,366.891,interp,0,1,
+S16343,G35,17,6,P54,far,D,4.98,1.34,368.01,pop,0,1,
+S16344,G35,17,7,P23,near,D,0.95,6.72,369.321,interp,0,1,
+S16345,G35,17,8,P55,far,D,1.1,6.87,370.675,pop,0,1,
+S16346,G35,17,9,P23,near,D,3.34,5.53,371.476,pop,0,1,
+S16347,G35,17,10,P55,far,D,4.68,7.02,372.287,interp,0,1,
+S16348,G35,17,11,P23,near,D,1.1,6.72,373.316,interp,0,1,
+S16349,G35,17,12,P55,far,O,5.73,9.41,374.518,pop,0,1,
+S16351,G35,18,1,P55,far,SE,6.62,21.51,388.467,frame,1,0,hitter not in frame
+S16352,G35,18,2,P53,near,R,-1.59,10.75,389.982,frame,1,1,
+S16353,G35,18,3,P54,far,tsDrp,13.35,21.81,391.992,interp,1,0,hitter not in frame
+S16354,G35,18,4,P53,near,D,17.38,7.62,393.372,pop,1,1,
+S16355,G35,18,5,P54,far,D,18.72,8.07,394.342,pop,1,0,hitter not in frame
+S16356,G35,18,6,P53,near,D,21.86,7.62,395.63,pop,1,1,
+S16357,G35,18,7,P54,far,D,7.97,7.77,396.971,pop,1,1,
+S16358,G35,18,8,P53,near,O,17.68,6.42,397.797,interp,1,1,
+S16360,G35,19,1,P54,far,SE,11.11,21.21,407.943,pop,1,0,hitter not in frame
+S16361,G35,19,2,P23,near,R,19.17,23.45,409.359,frame,1,1,
+S16362,G35,19,3,P54,far,tsDrp,6.48,21.81,410.526,pop,1,0,hitter not in frame
+S16363,G35,19,4,P53,near,D,17.68,5.97,411.849,pop,1,1,
+S16364,G35,19,5,P54,far,D,18.13,7.77,413.219,pop,1,0,hitter not in frame
+S16365,G35,19,6,P53,near,D,20.07,5.83,414.386,pop,1,1,
+S16366,G35,19,7,P54,far,D,6.77,7.62,415.57,pop,1,1,
+S16367,G35,19,8,P53,near,O,11.26,6.42,416.186,pop,1,1,
+S16368,G35,19,9,P54,far,O,14.39,12.4,416.551,pop,1,0,timing doubtful
+S16369,G35,19,10,P53,near,O,11.4,7.77,416.964,pop,1,0,timing doubtful
+S16370,G35,19,11,P54,far,O,7.22,5.97,417.335,pop,1,0,timing doubtful
+S16371,G35,20,1,P53,near,SE,6.62,20.61,436.834,frame,1,1,
+S16372,G35,20,2,P55,far,R,6.62,23.6,438.012,pop,1,0,hitter not in frame
+S16373,G35,20,3,P23,near,tsDrp,4.23,22.85,439.394,pop,1,0,cut at frame edge
+S16374,G35,20,4,P54,far,O,9.61,7.62,440.356,interp,1,0,hitter not in frame
+S16376,G35,21,1,P23,near,SE,14.24,20.91,451.608,frame,1,1,
+S16377,G35,21,2,P54,far,R,16.33,21.81,452.931,pop,1,0,hitter not in frame
+S16378,G35,21,3,P53,near,tsDrp,14.99,21.51,454.359,pop,1,0,cut at frame edge
+S16379,G35,21,4,P54,far,D,17.68,7.92,455.874,pop,1,0,hitter not in frame
+S16380,G35,21,5,P53,near,D,16.63,6.72,456.728,pop,1,1,
+S16382,G35,22,1,P55,far,SE,6.03,21.81,468.762,frame,1,0,hitter not in frame
+S16383,G35,22,2,P53,near,R,-0.84,22.41,470.265,frame,1,0,cut at frame edge
+S16384,G35,22,3,P54,far,tsDrp,6.48,22.26,471.629,frame,1,0,unverified time
+S16385,G35,22,4,P53,near,D,13.94,7.17,471.043,pop,1,0,unverified time
+S16386,G35,22,5,P54,far,D,17.98,9.11,471.989,pop,1,0,timing doubtful
+S16387,G35,22,6,P53,near,D,19.17,7.17,473.423,pop,1,1,
+S16388,G35,22,7,P54,far,D,20.37,7.77,474.933,interp,1,0,hitter not in frame
+S16389,G35,22,8,P53,near,D,12.6,5.68,475.948,pop,1,1,
+S16390,G35,22,9,P54,far,D,7.52,8.07,477.225,pop,1,0,hitter not in frame
+S16391,G35,22,10,P53,near,D,17.68,5.83,478.218,pop,1,1,
+S16392,G35,22,11,P54,far,D,21.11,7.92,479.348,interp,1,0,hitter not in frame
+S16393,G35,22,12,P53,near,D,21.71,6.57,480.308,pop,1,1,
+S16394,G35,22,13,P54,far,D,18.72,6.87,481.591,pop,1,0,hitter not in frame
+S16395,G35,22,14,P53,near,D,12.15,6.72,482.782,interp,1,1,
+S16396,G35,22,15,P54,far,D,19.02,9.56,484.063,pop,1,1,
+S16397,G35,22,16,P53,near,D,12.45,7.47,485.898,pop,1,1,
+S16398,G35,22,17,P54,far,D,19.47,11.65,487.156,interp,1,0,hitter not in frame
+S16399,G35,22,18,P23,near,D,5.13,5.83,488.215,interp,1,1,
+S16400,G35,22,19,P55,far,D,2.89,6.57,489.079,pop,1,1,
+S16401,G35,22,20,P23,near,D,2.44,6.57,490.152,interp,1,1,
+S16402,G35,22,21,P54,far,D,8.42,8.36,491.593,pop,1,0,hitter not in frame
+S16403,G35,22,22,P53,near,D,20.52,6.87,492.8,pop,1,1,
+S16404,G35,22,23,P54,far,D,18.87,9.11,493.682,pop,1,0,hitter not in frame
+S16405,G35,22,24,P53,near,D,23.95,7.62,495.076,pop,1,1,
+S16406,G35,22,25,P54,far,D,20.22,8.07,496.491,interp,1,1,
+S16407,G35,22,26,P53,near,D,17.53,5.97,497.408,interp,1,1,
+S16408,G35,22,27,P55,far,O,5.13,7.17,498.356,interp,1,0,hitter not in frame
+S16409,G35,22,28,P53,near,O,23.5,6.72,499.847,pop,1,1,
+S16410,G35,22,29,P55,far,O,1.4,7.62,500.306,pop,1,0,hitter not in frame
+S16411,G35,22,30,P53,near,O,7.82,6.12,500.915,pop,1,1,
+S16412,G35,22,31,P55,far,D,-1.59,9.86,502.303,pop,1,0,hitter not in frame
+S16413,G35,22,32,P23,near,D,4.38,6.42,503.626,pop,1,1,
+S16414,G35,22,33,P55,far,D,0.5,8.81,505.67,pop,1,0,hitter not in frame
+S16415,G35,22,34,P23,near,D,6.92,6.57,506.517,pop,1,1,
+S16416,G35,22,35,P55,far,D,3.04,7.02,507.447,interp,1,0,hitter not in frame
+S16417,G35,22,36,P23,near,D,0.05,7.32,508.799,pop,1,1,
+S16418,G35,22,37,P55,far,D,6.03,8.07,511.033,pop,1,0,hitter not in frame
+S16419,G35,22,38,P53,near,O,17.23,6.42,511.678,pop,1,1,
+S16421,G35,23,1,P55,far,SE,13.5,21.66,527.386,pop,0,0,hitter not in frame
+S16422,G35,23,2,P23,near,R,17.08,23.3,528.605,pop,0,0,cut at frame edge
+S16423,G35,23,3,P54,far,tsDrv,13.5,21.51,530.3,pop,0,0,hitter not in frame
+S16424,G35,23,4,P53,near,O,13.2,6.12,530.701,pop,0,0,timing doubtful
+S16426,G35,24,1,P55,far,SE,6.33,22.26,541.899,pop,0,0,hitter not in frame
+S16427,G35,24,2,P53,near,R,2.44,24.05,543.118,pop,0,0,cut at frame edge
+S16428,G35,24,3,P55,far,tsDrv,6.18,21.96,544.592,pop,0,0,hitter not in frame
+S16430,G35,25,1,P54,far,SE,12.0,21.66,551.651,pop,0,0,hitter not in frame
+S16432,G35,26,1,P53,near,SE,5.73,20.61,568.958,interp,0,0,cut at frame edge
+S16433,G35,26,2,P55,far,R,2.89,22.26,570.235,interp,0,0,hitter not in frame
+S16434,G35,26,3,P23,near,tsDrv,-1.74,10.01,571.783,pop,0,1,
+S16435,G35,26,4,P54,far,O,10.96,8.66,572.23,pop,0,0,timing doubtful
+S16436,G35,26,5,P23,near,O,7.22,22.7,573.126,interp,0,0,hitter not in frame
+S16437,G35,27,1,P53,near,SE,14.24,20.91,593.58,pop,0,0,cut at frame edge
+S16438,G35,27,2,P54,far,R,17.68,23.15,594.625,pop,0,0,hitter not in frame
+S16439,G35,27,3,P53,near,tsDrv,18.72,21.81,596.175,pop,0,0,hitter not in frame
+S16440,G35,27,4,P54,far,O,7.52,6.72,596.674,pop,0,1,
+S16441,G35,27,5,P53,near,O,8.27,15.24,597.725,pop,0,1,
+S16442,G35,27,6,P54,far,O,7.97,8.96,598.729,pop,0,0,hitter not in frame
+S16443,G35,27,7,P53,near,O,14.39,10.9,599.548,pop,0,1,
+S16444,G35,27,8,P54,far,O,7.37,8.51,600.226,interp,0,0,hitter not in frame
+S16446,G35,28,1,P23,near,SE,5.13,21.06,614.682,pop,0,0,cut at frame edge
+S16447,G35,28,2,P55,far,R,1.55,23.15,615.935,pop,0,0,hitter not in frame
+S16448,G35,28,3,P23,near,tsDrv,4.38,18.52,617.462,pop,0,1,
+S16449,G35,28,4,P54,far,O,11.4,7.17,617.979,pop,0,1,
+S16450,G35,28,5,P23,near,O,4.53,17.92,618.977,pop,0,1,
+S16451,G35,28,6,P54,far,O,11.85,7.77,619.766,interp,0,0,hitter not in frame
+S16452,G35,28,7,P23,near,O,2.14,12.99,620.754,interp,0,1,
+S16453,G35,28,8,P54,far,O,8.27,9.71,622.263,interp,0,0,hitter not in frame
+S16454,G35,28,9,P53,near,O,12.15,5.68,622.779,pop,0,1,
+S16455,G35,28,10,P54,far,O,9.16,10.16,623.401,pop,0,0,hitter not in frame
+S16456,G35,28,11,P53,near,O,15.14,6.72,624.115,pop,0,1,
+S16457,G35,28,12,P54,far,O,7.07,9.71,624.941,interp,0,0,hitter not in frame
+S16458,G35,28,13,P23,near,O,6.33,6.57,625.478,interp,0,1,
+S16459,G35,29,1,P55,far,SE,5.43,21.81,641.535,frame,1,0,hitter not in frame
+S16460,G35,29,2,P23,near,R,-1.74,21.96,642.725,frame,1,0,cut at frame edge
+S16461,G35,29,3,P54,far,tsDrp,7.07,20.02,643.399,pop,1,0,hitter not in frame
+S16462,G35,29,4,P23,near,D,4.23,7.17,644.695,interp,1,1,
+S16463,G35,29,5,P54,far,D,17.68,9.11,645.698,pop,1,0,hitter not in frame
+S16464,G35,29,6,P53,near,D,19.92,6.72,647.259,pop,1,1,
+S16465,G35,29,7,P54,far,D,12.9,5.23,648.86,interp,1,1,
+S16466,G35,29,8,P53,near,D,19.62,6.87,649.703,pop,1,1,
+S16467,G35,29,9,P55,far,O,3.04,7.92,651.253,pop,1,1,
+S16469,G35,30,1,P55,far,SE,13.05,21.96,668.697,frame,1,0,hitter not in frame
+S16470,G35,30,2,P53,near,R,17.68,22.41,669.672,frame,1,0,cut at frame edge
+S16471,G35,30,3,P54,far,tsDrp,17.83,21.66,672.377,pop,1,0,hitter not in frame
+S16472,G35,30,4,P53,near,D,20.07,7.02,673.91,pop,1,1,
+S16473,G35,30,5,P54,far,D,19.47,5.97,675.349,pop,1,0,hitter not in frame
+S16474,G35,30,6,P53,near,D,23.35,6.72,676.876,pop,1,1,
+S16475,G35,30,7,P54,far,D,20.22,9.71,678.2,pop,1,0,hitter not in frame
+S16476,G35,30,8,P53,near,O,14.24,6.57,679.099,pop,1,1,
+S16477,G35,30,9,P55,far,O,1.84,8.66,679.764,interp,1,0,hitter not in frame
+S16478,G35,30,10,P23,near,O,4.83,7.17,680.429,pop,1,1,
+S16479,G35,30,11,P54,far,O,12.9,9.26,680.86,interp,1,0,timing doubtful
+S16480,G35,31,1,P54,far,SE,6.92,20.76,691.94,frame,1,0,hitter not in frame
+S16481,G35,31,2,P23,near,R,3.64,21.66,693.043,frame,1,0,cut at frame edge
+S16482,G35,31,3,P54,far,tsDrp,7.82,20.46,694.529,pop,1,0,hitter not in frame
+S16483,G35,31,4,P23,near,O,5.58,7.77,695.552,interp,1,1,
+S16484,G35,31,5,P55,far,D,4.98,8.22,696.631,pop,1,0,hitter not in frame
+S16485,G35,31,6,P23,near,D,4.53,6.87,697.466,pop,1,1,
+S16486,G35,31,7,P55,far,O,4.53,7.92,698.378,interp,1,1,
+S16487,G35,31,8,P23,near,O,3.64,7.77,698.744,pop,1,0,timing doubtful
+S16488,G35,31,9,P54,far,O,9.46,8.51,699.08,pop,1,0,timing doubtful
+S16489,G35,31,10,P23,near,O,6.77,6.42,699.562,pop,1,0,timing doubtful
+S16490,G35,31,11,P54,far,O,10.96,9.86,700.015,pop,1,0,timing doubtful
+S16492,G35,32,1,P23,near,SE,6.77,20.16,717.366,frame,1,0,cut at frame edge
+S16493,G35,32,2,P54,far,R,2.74,23.15,719.27,pop,1,0,hitter not in frame
+S16494,G35,32,3,P53,near,tsDrp,14.24,18.52,720.623,pop,1,1,
+S16495,G35,32,4,P54,far,D,10.51,7.62,721.847,pop,1,0,hitter not in frame
+S16496,G35,32,5,P53,near,D,10.66,7.77,722.582,interp,1,1,
+S16497,G35,32,6,P55,far,D,6.03,8.96,723.712,interp,1,0,hitter not in frame
+S16498,G35,32,7,P53,near,O,16.63,6.57,724.399,interp,1,1,
+S16499,G35,32,8,P54,far,O,9.61,9.11,724.866,pop,1,1,
+S16500,G35,32,9,P53,near,O,14.09,6.87,725.493,pop,1,1,
+S16501,G35,32,10,P54,far,O,6.48,10.01,726.219,pop,1,0,hitter not in frame
+S16502,G35,32,11,P23,near,O,3.94,5.83,726.846,pop,1,1,
+S16503,G35,32,12,P54,far,O,13.64,10.75,727.362,pop,1,0,hitter not in frame
+S16504,G35,32,13,P53,near,D,17.53,6.42,728.175,pop,1,1,
+S16505,G35,32,14,P54,far,D,19.02,8.66,728.998,interp,1,0,hitter not in frame
+S16506,G35,32,15,P53,near,D,17.23,7.02,729.823,pop,1,1,
+S16507,G35,32,16,P54,far,D,18.13,8.51,731.091,interp,1,0,hitter not in frame
+S16508,G35,32,17,P53,near,D,20.81,6.87,732.145,pop,1,1,
+S16509,G35,32,18,P54,far,D,18.87,8.66,734.137,pop,1,0,hitter not in frame
+S16511,G35,33,1,P53,near,SE,16.78,20.31,760.398,pop,0,1,
+S16512,G35,33,2,P55,far,R,18.42,22.7,761.786,pop,0,0,hitter not in frame
+S16513,G35,33,3,P23,near,tsDrv,2.74,15.68,763.005,pop,0,1,
+S16514,G35,34,1,P54,far,SE,7.07,21.36,775.195,pop,1,0,hitter not in frame
+S16515,G35,34,2,P23,near,R,6.62,21.36,776.333,frame,1,0,cut at frame edge
+S16516,G35,34,3,P54,far,tsDrp,5.58,21.51,777.982,pop,1,0,hitter not in frame
+S16517,G35,34,4,P53,near,D,12.0,6.42,779.433,pop,1,1,
+S16519,G35,35,1,P54,far,SE,13.35,21.66,794.166,pop,0,0,hitter not in frame
+S16520,G35,35,2,P53,near,R,16.33,23.75,795.675,pop,0,0,cut at frame edge
+S16521,G35,35,3,P54,far,tsDrp,8.27,15.38,796.789,interp,0,0,hitter not in frame
+S16522,G35,35,4,P53,near,D,15.59,6.42,797.554,interp,0,1,
+S16523,G35,35,5,P55,far,O,1.99,8.96,798.409,pop,0,0,hitter not in frame
+S16524,G35,35,6,P53,near,D,20.52,6.27,800.431,interp,0,1,
+S16525,G35,35,7,P54,far,D,10.66,7.92,801.968,interp,0,0,hitter not in frame
+S16526,G35,35,8,P23,near,D,4.53,5.38,803.114,interp,0,1,
+S16527,G35,35,9,P54,far,D,10.06,8.66,804.33,pop,0,0,hitter not in frame
+S16528,G35,35,10,P53,near,D,17.53,5.83,805.286,interp,0,1,
+S16529,G35,35,11,P55,far,D,2.14,8.07,806.464,interp,0,0,hitter not in frame
+S16530,G35,35,12,P23,near,D,6.92,5.53,807.587,pop,0,1,
+S16531,G35,35,13,P55,far,O,-2.49,9.56,808.678,pop,0,0,hitter not in frame
+S16533,G35,36,1,P54,far,SE,7.37,21.51,832.543,pop,0,0,hitter not in frame
+S16534,G35,36,2,P23,near,R,3.94,21.21,834.162,pop,0,0,cut at frame edge
+S16535,G35,36,3,P55,far,tsDrv,4.09,21.96,835.48,pop,0,0,hitter not in frame
+S16536,G35,36,4,P53,near,O,12.45,8.22,836.095,pop,0,1,
+S16537,G35,36,5,P54,far,O,5.58,15.38,836.833,pop,0,0,hitter not in frame
+S16538,G35,36,6,P53,near,D,10.66,4.63,838.195,interp,0,1,
+S16539,G35,36,7,P54,far,O,8.87,8.96,839.062,pop,0,0,hitter not in frame
+S16540,G35,37,1,P55,far,SE,11.85,21.51,849.856,interp,1,0,hitter not in frame
+S16541,G35,37,2,P53,near,R,19.47,21.81,851.136,frame,1,0,cut at frame edge
+S16542,G35,37,3,P54,far,tsDrp,13.64,22.41,852.618,interp,1,0,hitter not in frame
+S16543,G35,37,4,P53,near,O,10.81,7.02,853.998,pop,1,1,
+S16544,G35,37,5,P54,far,O,9.61,10.01,854.503,pop,1,0,hitter not in frame
+S16545,G35,38,1,P23,near,SE,7.52,20.76,867.796,pop,0,1,
+S16546,G35,38,2,P54,far,R,2.59,22.41,869.039,pop,0,0,hitter not in frame
+S16547,G35,38,3,P23,near,tsDrp,7.97,22.7,870.426,pop,0,0,cut at frame edge
+S16548,G35,38,4,P54,far,D,9.01,7.17,871.726,pop,0,1,
+S16549,G35,38,5,P23,near,D,0.05,8.07,872.638,pop,0,1,
+S16550,G35,38,6,P55,far,O,3.79,8.81,873.712,pop,0,1,
+S16551,G35,38,7,P53,near,O,8.57,8.81,874.141,pop,0,0,timing doubtful
+S16552,G35,38,8,P54,far,O,12.45,8.81,874.675,pop,0,1,
+S16553,G35,38,9,P53,near,O,10.81,6.12,875.099,pop,0,0,timing doubtful
+S16554,G35,38,10,P54,far,O,12.45,9.11,875.482,pop,0,0,timing doubtful
+S16555,G35,38,11,P53,near,O,12.0,6.12,875.947,pop,0,0,timing doubtful
+S16556,G35,38,12,P54,far,O,6.33,9.11,876.411,interp,0,0,timing doubtful
+S16557,G35,38,13,P53,near,O,10.06,7.47,876.916,pop,0,0,timing doubtful
+S16559,G35,39,1,P53,near,SE,17.08,20.76,897.994,pop,0,0,cut at frame edge
+S16560,G35,39,2,P55,far,R,16.33,22.55,899.062,pop,0,0,hitter not in frame
+S16561,G35,39,3,P23,near,tsDrv,6.03,11.05,900.798,pop,0,1,
+S16562,G35,39,4,P54,far,O,17.08,11.5,901.79,pop,0,1,
+S16563,G35,39,5,P23,near,O,6.18,12.99,902.344,interp,0,1,
+S16564,G35,39,6,P54,far,O,16.93,8.81,902.934,pop,0,0,hitter not in frame
+S16566,G35,40,1,P53,near,SE,5.43,20.61,920.192,pop,0,0,cut at frame edge
+S16567,G35,40,2,P54,far,R,3.04,23.15,921.214,pop,0,0,hitter not in frame
+S16568,G35,40,3,P53,near,tsDrp,15.29,21.06,922.987,interp,0,0,cut at frame edge
+S16569,G35,40,4,P55,far,D,5.28,7.62,923.966,pop,0,1,
+S16570,G35,40,5,P53,near,D,18.57,7.17,925.196,pop,0,1,
+S16571,G35,40,6,P54,far,D,19.47,9.11,926.791,interp,0,0,hitter not in frame
+S16572,G35,40,7,P23,near,D,2.14,6.57,927.977,pop,0,1,
+S16573,G35,40,8,P54,far,D,15.89,7.92,928.875,interp,0,0,hitter not in frame
+S16574,G35,40,9,P53,near,O,23.5,5.53,930.004,interp,0,1,
+S16576,G35,41,1,P54,far,SE,7.22,21.66,944.091,frame,1,0,hitter not in frame
+S16577,G35,41,2,P53,near,R,3.19,23.15,945.386,frame,1,0,cut at frame edge
+S16578,G35,41,3,P54,far,tsDrp,11.11,21.96,948.747,pop,1,0,timing doubtful
+S16579,G35,41,4,P53,near,D,17.23,8.36,950.697,pop,1,1,
+S16580,G35,41,5,P55,far,D,6.18,6.87,952.752,pop,1,1,
+S16581,G35,41,6,P23,near,D,5.13,6.72,953.622,interp,1,1,
+S16582,G35,41,7,P54,far,D,9.61,7.77,955.06,interp,1,0,hitter not in frame
+S16583,G35,41,8,P53,near,D,16.78,3.73,956.412,interp,1,1,
+S16584,G35,41,9,P54,far,D,17.23,9.41,957.648,interp,1,0,hitter not in frame
+S16585,G35,41,10,P23,near,D,3.04,8.07,958.824,pop,1,1,
+S16586,G35,41,11,P55,far,D,4.09,7.02,960.311,pop,1,1,
+S16587,G35,41,12,P23,near,D,1.84,7.47,961.315,pop,1,1,
+S16588,G35,41,13,P55,far,D,1.1,7.77,963.335,pop,1,1,
+S16589,G35,41,14,P23,near,D,0.35,5.83,964.182,pop,1,1,
+S16590,G35,41,15,P55,far,D,0.8,8.22,965.378,pop,1,0,hitter not in frame
+S16591,G35,41,16,P23,near,D,-0.25,4.93,966.801,pop,1,1,
+S16592,G35,41,17,P55,far,O,3.79,8.07,968.435,interp,1,0,hitter not in frame
+S16593,G35,41,18,P53,near,O,16.78,8.22,969.307,interp,1,1,
+S16594,G35,41,19,P54,far,O,8.42,23.15,971.003,pop,1,0,hitter not in frame
+S16595,G35,42,1,P54,far,SE,13.2,21.21,980.407,frame,1,0,hitter not in frame
+S16596,G35,42,2,P23,near,R,16.03,23.3,981.76,frame,1,0,cut at frame edge
+S16597,G35,42,3,P54,far,tsDrv,11.11,18.52,982.783,interp,1,0,hitter not in frame
+S16598,G35,42,4,P23,near,O,6.03,5.97,983.234,pop,1,1,
+S16599,G35,42,5,P54,far,O,5.58,10.46,983.647,pop,1,0,timing doubtful
+S16600,G35,42,6,P23,near,O,5.28,7.32,984.233,pop,1,1,
+S16601,G35,43,1,P54,near,SE,8.12,20.91,1023.645,interp,0,1,
+S16602,G35,43,2,P53,far,R,6.92,23.0,1024.698,interp,0,0,hitter not in frame
+S16603,G35,43,3,P54,near,tsDrp,16.78,23.15,1026.302,pop,0,0,cut at frame edge
+S16604,G35,43,4,P53,far,O,9.01,9.11,1027.207,pop,0,1,
+S16605,G35,43,5,P54,near,O,18.42,14.34,1028.13,pop,0,0,hitter not in frame
+S16606,G35,43,6,P23,far,D,1.55,7.32,1031.481,interp,0,0,timing doubtful
+S16607,G35,43,7,P55,near,D,2.89,7.47,1033.111,pop,0,1,
+S16608,G35,43,8,P53,far,D,15.59,7.47,1033.825,pop,0,1,
+S16609,G35,43,9,P54,near,O,6.33,5.83,1034.672,pop,0,1,
+S16610,G35,43,10,P53,far,O,14.69,8.51,1035.021,pop,0,0,timing doubtful
+S16612,G35,44,1,P54,near,SE,14.84,21.96,1043.333,pop,0,1,
+S16613,G35,44,2,P23,far,R,13.64,22.55,1044.239,pop,0,0,hitter not in frame
+S16614,G35,44,3,P54,near,tsDrp,5.88,18.22,1046.004,pop,0,1,
+S16615,G35,44,4,P23,far,D,5.43,7.17,1047.56,pop,0,1,
+S16616,G35,44,5,P54,near,D,12.45,6.87,1048.568,interp,0,1,
+S16617,G35,44,6,P53,far,D,20.07,10.31,1049.889,interp,0,0,hitter not in frame
+S16618,G35,44,7,P54,near,D,6.33,6.42,1051.118,pop,0,1,
+S16619,G35,44,8,P23,far,D,-0.99,12.25,1052.325,pop,0,0,hitter not in frame
+S16620,G35,44,9,P54,near,D,10.81,8.51,1053.841,pop,0,1,
+S16621,G35,44,10,P53,far,D,16.33,9.26,1054.862,pop,0,1,
+S16622,G35,44,11,P54,near,O,8.12,6.57,1055.344,pop,0,1,
+S16623,G35,44,12,P53,far,O,15.14,10.16,1055.681,pop,0,0,timing doubtful
+S16624,G35,44,13,P54,near,O,9.31,7.17,1056.335,interp,0,1,
+S16625,G35,45,1,P55,near,SE,7.22,21.06,1090.18,pop,0,0,cut at frame edge
+S16626,G35,45,2,P53,far,R,3.79,21.96,1091.416,pop,0,0,hitter not in frame
+S16627,G35,45,3,P55,near,tsDrv,4.09,19.72,1092.96,pop,0,1,
+S16628,G35,45,4,P53,far,O,11.7,8.96,1093.46,pop,0,1,
+S16629,G35,45,5,P55,near,O,4.23,15.98,1094.272,pop,0,1,
+S16630,G35,45,6,P23,far,D,1.99,7.17,1095.892,pop,0,1,
+S16631,G35,45,7,P55,near,D,0.95,5.08,1096.977,pop,0,1,
+S16632,G35,45,8,P23,far,D,3.04,8.22,1097.593,pop,0,0,hitter not in frame
+S16633,G35,45,9,P55,near,O,1.84,5.83,1098.587,interp,0,1,
+S16634,G35,45,10,P53,far,O,13.2,9.26,1098.939,pop,0,0,timing doubtful
+S16635,G35,45,11,P54,near,O,5.88,4.93,1099.259,pop,0,0,timing doubtful
+S16636,G35,45,12,P53,far,O,12.3,11.05,1099.549,pop,0,0,timing doubtful
+S16637,G35,45,13,P54,near,O,8.42,5.83,1099.973,pop,0,0,timing doubtful
+S16638,G35,45,14,P53,far,O,8.12,12.25,1100.28,pop,0,0,timing doubtful
+S16639,G35,45,15,P54,near,O,9.46,15.98,1100.768,pop,0,0,timing doubtful
+S16640,G35,46,1,P55,near,SE,15.14,21.36,1113.365,pop,0,0,cut at frame edge
+S16641,G35,46,2,P23,far,R,16.33,22.7,1114.729,pop,0,1,
+S16642,G35,46,3,P55,near,tsDrv,5.73,22.26,1115.558,interp,0,0,cut at frame edge
+S16643,G35,46,4,P53,far,O,16.48,8.36,1116.186,pop,0,0,hitter not in frame
+S16644,G35,46,5,P55,near,D,7.07,14.64,1116.674,pop,0,1,
+S16646,G35,47,1,P53,far,SE,7.52,21.81,1128.789,pop,1,0,hitter not in frame
+S16647,G35,47,2,P54,near,R,3.19,21.96,1130.06,frame,1,0,cut at frame edge
+S16648,G35,47,3,P23,far,tsDrv,7.07,21.06,1131.738,pop,1,0,hitter not in frame
+S16649,G35,47,4,P54,near,O,8.87,7.92,1132.19,pop,1,1,
+S16650,G35,47,5,P53,far,O,11.85,13.89,1132.783,pop,1,0,hitter not in frame
+S16651,G35,47,6,P54,near,O,9.76,8.66,1133.218,pop,1,0,timing doubtful
+S16652,G35,47,7,P23,far,O,3.79,15.24,1134.601,interp,1,0,hitter not in frame
+S16653,G35,47,8,P54,near,O,9.91,8.36,1135.308,pop,1,1,
+S16654,G35,47,9,P23,far,O,7.37,14.49,1135.886,interp,1,1,
+S16655,G35,47,10,P54,near,O,11.26,7.32,1136.463,pop,1,1,
+S16656,G35,47,11,P53,far,O,13.2,11.05,1136.724,pop,1,0,timing doubtful
+S16657,G35,47,12,P54,near,O,7.67,6.27,1137.304,interp,1,0,timing doubtful
+S16658,G35,48,1,P53,far,SE,11.55,21.51,1149.478,pop,1,0,hitter not in frame
+S16659,G35,48,2,P55,near,R,15.14,20.31,1151.004,frame,1,0,hitter not in frame
+S16661,G35,49,1,P53,far,SE,5.88,21.81,1161.181,frame,1,0,hitter not in frame
+S16662,G35,49,2,P54,near,R,4.98,23.75,1162.574,frame,1,0,cut at frame edge
+S16663,G35,49,3,P53,far,tsDrp,15.44,21.51,1163.955,pop,1,0,hitter not in frame
+S16664,G35,49,4,P54,near,D,12.15,7.62,1165.476,interp,1,1,
+S16665,G35,49,5,P53,far,D,16.18,8.36,1166.473,interp,1,0,hitter not in frame
+S16666,G35,49,6,P55,near,D,3.79,8.07,1167.595,pop,1,1,
+S16668,G35,50,1,P53,far,SE,12.3,21.66,1180.784,frame,1,0,hitter not in frame
+S16669,G35,50,2,P55,near,R,17.98,22.85,1181.684,frame,1,0,hitter not in frame
+S16670,G35,50,3,P23,far,tsDrp,3.19,22.55,1183.153,interp,1,0,hitter not in frame
+S16671,G35,50,4,P55,near,O,16.18,6.12,1184.61,pop,1,1,
+S16672,G35,50,5,P53,far,O,11.11,9.11,1185.231,pop,1,0,hitter not in frame
+S16673,G35,50,6,P55,near,O,8.72,8.51,1185.753,pop,1,1,
+S16674,G35,50,7,P23,far,O,4.68,10.01,1186.293,pop,1,1,
+S16675,G35,50,8,P55,near,O,10.96,6.27,1186.719,interp,1,0,timing doubtful
+S16676,G35,52,1,P53,far,SE,6.03,22.11,1248.551,frame,1,0,hitter not in frame
+S16677,G35,52,2,P54,near,R,4.38,23.3,1249.66,frame,1,0,hitter not in frame
+S16678,G35,52,3,P23,far,tsDrp,5.73,22.85,1251.367,pop,1,0,hitter not in frame
+S16679,G35,52,4,P54,near,D,13.35,5.97,1252.476,pop,1,1,
+S16681,G35,53,1,P53,far,SE,11.4,22.55,1264.295,frame,1,0,hitter not in frame
+S16682,G35,53,2,P55,near,R,19.77,23.6,1265.66,frame,1,0,hitter not in frame
+S16683,G35,53,3,P23,far,tsDrp,3.64,21.81,1267.017,pop,1,0,hitter not in frame
+S16684,G35,53,4,P54,near,O,10.51,6.87,1267.822,interp,1,1,
+S16685,G35,53,5,P53,far,O,13.64,9.86,1268.463,pop,1,0,hitter not in frame
+S16686,G35,54,1,P23,far,SE,5.13,22.11,1278.267,frame,1,0,hitter not in frame
+S16687,G35,54,2,P54,near,R,3.49,24.5,1279.435,frame,1,0,cut at frame edge
+S16688,G35,54,3,P53,far,tsDrp,12.45,21.06,1280.737,interp,1,0,hitter not in frame
+S16689,G35,54,4,P54,near,O,17.68,6.72,1281.518,pop,1,1,
+S16691,G35,55,1,P54,near,SE,7.97,20.61,1301.986,pop,0,1,
+S16692,G35,55,2,P23,far,R,2.29,22.55,1303.147,pop,0,0,hitter not in frame
+S16693,G35,55,3,P55,near,tsDrv,0.95,17.92,1304.575,pop,0,0,cut at frame edge
+S16694,G35,55,4,P53,far,O,10.36,9.11,1305.243,pop,0,1,
+S16695,G35,55,5,P54,near,O,7.52,11.2,1306.06,interp,0,1,
+S16696,G35,55,6,P53,far,D,19.02,10.31,1307.013,interp,0,0,hitter not in frame
+S16697,G35,55,7,P54,near,D,20.81,6.12,1308.368,interp,0,1,
+S16698,G35,55,8,P53,far,D,18.13,8.07,1309.591,pop,0,0,hitter not in frame
+S16699,G35,55,9,P54,near,D,13.79,6.27,1310.386,pop,0,1,
+S16700,G35,55,10,P23,far,D,5.28,10.46,1311.065,pop,0,0,hitter not in frame
+S16701,G35,55,11,P54,near,D,16.93,6.57,1311.547,pop,0,1,
+S16702,G35,55,12,P23,far,D,0.05,9.11,1312.525,interp,0,0,hitter not in frame
+S16703,G35,55,13,P55,near,D,3.34,5.83,1313.55,pop,0,1,
+S16704,G35,55,14,P23,far,D,0.65,8.81,1315.088,pop,0,1,
+S16705,G35,55,15,P55,near,D,0.5,5.68,1316.389,pop,0,1,
+S16706,G35,55,16,P23,far,D,-1.74,11.65,1318.652,pop,0,0,hitter not in frame
+S16707,G35,55,17,P55,near,D,4.38,5.68,1319.79,pop,0,1,
+S16708,G35,55,18,P23,far,D,-2.49,9.26,1321.164,interp,0,1,
+S16709,G35,55,19,P55,near,D,1.1,6.57,1322.341,interp,0,1,
+S16710,G35,55,20,P23,far,D,-2.34,11.8,1323.622,pop,0,0,hitter not in frame
+S16711,G35,55,21,P54,near,D,5.28,4.63,1324.492,pop,0,1,
+S16712,G35,55,22,P23,far,D,0.05,9.56,1325.428,interp,0,1,
+S16713,G35,55,23,P55,near,O,3.79,7.47,1326.466,pop,0,1,
+S16714,G35,55,24,P53,far,O,10.96,7.62,1326.785,pop,0,0,timing doubtful
+S16715,G35,55,25,P55,near,O,5.13,7.02,1327.087,pop,0,0,timing doubtful
+S16716,G35,55,26,P53,far,O,15.89,8.81,1327.482,pop,0,0,timing doubtful
+S16717,G35,55,27,P55,near,O,4.83,7.77,1327.848,pop,0,0,timing doubtful
+S16719,G35,56,1,P54,near,SE,13.79,20.76,1339.829,pop,0,1,
+S16720,G35,56,2,P53,far,R,17.08,23.0,1341.054,pop,0,0,hitter not in frame
+S16721,G35,56,3,P54,near,tsDrp,17.83,14.94,1342.459,pop,0,1,
+S16722,G35,56,4,P53,far,O,12.15,6.57,1343.384,interp,0,1,
+S16723,G35,56,5,P55,near,O,4.68,7.32,1344.009,pop,0,1,
+S16724,G35,56,6,P53,far,O,14.54,10.46,1344.479,pop,0,0,hitter not in frame
+S16725,G35,56,7,P54,near,O,7.67,5.97,1345.095,interp,0,1,
+S16726,G35,56,8,P53,far,O,14.69,14.49,1345.535,pop,0,0,timing doubtful
+S16727,G35,58,1,P54,near,SE,8.27,20.31,1407.219,pop,0,1,
+S16728,G35,58,2,P23,far,R,2.14,23.15,1408.345,pop,0,0,hitter not in frame
+S16729,G35,58,3,P54,near,tsDrp,4.09,7.92,1409.82,pop,0,1,
+S16730,G35,58,4,P53,far,D,7.52,7.92,1410.696,pop,0,0,hitter not in frame
+S16731,G35,58,5,P55,near,D,5.73,6.27,1411.637,pop,0,1,
+S16732,G35,58,6,P53,far,O,10.51,9.41,1412.42,pop,0,0,hitter not in frame
+S16733,G35,58,7,P54,near,O,13.5,7.02,1412.809,pop,0,0,timing doubtful
+S16734,G35,58,8,P53,far,O,10.66,12.4,1413.262,pop,0,0,timing doubtful
+S16736,G35,59,1,P54,near,SE,15.44,20.61,1425.186,pop,0,1,
+S16737,G35,59,2,P53,far,R,16.33,23.75,1426.445,pop,0,0,hitter not in frame
+S16738,G35,59,3,P54,near,tsDrp,13.94,21.21,1427.833,pop,0,0,cut at frame edge
+S16739,G35,59,4,P53,far,O,10.21,7.47,1429.287,interp,0,1,
+S16740,G35,59,5,P54,near,O,8.72,8.81,1429.818,pop,0,1,
+S16741,G35,59,6,P53,far,O,11.7,10.61,1430.155,pop,0,0,timing doubtful
+S16742,G35,59,7,P54,near,O,12.9,8.36,1430.735,pop,0,1,
+S16743,G35,59,8,P23,far,O,6.33,9.86,1431.565,pop,0,1,
+S16744,G35,59,9,P54,near,O,11.7,11.8,1431.873,pop,0,0,timing doubtful
+S16745,G35,59,10,P53,far,O,11.85,9.56,1432.477,pop,0,1,
+S16747,G35,60,1,P55,near,SE,5.13,20.46,1443.207,interp,0,0,cut at frame edge
+S16748,G35,60,2,P23,far,R,4.38,23.75,1444.679,pop,0,0,hitter not in frame
+S16749,G35,60,3,P55,near,tsDrv,1.99,21.21,1446.055,pop,0,0,cut at frame edge
+S16750,G35,60,4,P53,far,O,10.51,9.71,1446.618,pop,0,1,
+S16751,G35,60,5,P54,near,O,13.5,15.38,1447.5,pop,0,1,
+S16752,G35,60,6,P53,far,D,18.28,7.92,1448.655,interp,0,1,
+S16753,G35,60,7,P54,near,D,4.98,5.38,1449.877,interp,0,1,
+S16754,G35,60,8,P23,far,D,1.25,8.22,1450.718,interp,0,1,
+S16755,G35,60,9,P54,near,D,8.12,6.12,1451.974,interp,0,1,
+S16756,G35,60,10,P53,far,O,13.94,9.56,1452.719,pop,0,1,
+S16757,G35,60,11,P55,near,O,1.84,5.38,1453.026,pop,0,0,timing doubtful
+S16758,G35,60,12,P53,far,O,18.28,11.5,1453.531,pop,0,0,timing doubtful
+S16759,G35,60,13,P54,near,O,11.85,6.27,1454.263,pop,0,1,
+S16761,G35,61,1,P55,near,SE,14.24,20.46,1471.806,pop,0,0,cut at frame edge
+S16762,G35,61,2,P53,far,R,16.78,22.7,1473.129,pop,0,0,hitter not in frame
+S16763,G35,61,3,P54,near,tsDrp,20.96,21.06,1474.598,pop,0,0,arms/shoulders not found
+S16764,G35,61,4,P53,far,D,7.97,7.02,1476.038,interp,0,1,
+S16765,G35,61,5,P54,near,D,8.57,5.83,1477.123,interp,0,1,
+S16766,G35,61,6,P53,far,D,12.45,6.57,1478.127,pop,0,1,
+S16767,G35,61,7,P54,near,D,6.77,6.87,1478.963,pop,0,1,
+S16768,G35,61,8,P23,far,D,2.29,8.66,1480.112,pop,0,1,
+S16769,G35,61,9,P55,near,O,5.28,6.72,1481.047,pop,0,1,
+S16770,G35,61,10,P23,far,O,6.62,10.75,1481.361,pop,0,0,timing doubtful
+S16772,G35,62,1,P23,far,SE,6.92,22.41,1493.348,pop,0,0,hitter not in frame
+S16773,G35,62,2,P54,near,R,3.49,22.26,1495.171,pop,0,0,hitter not in frame
+S16774,G35,62,3,P53,far,tsDrp,8.72,22.7,1496.782,interp,0,0,hitter not in frame
+S16775,G35,62,4,P54,near,O,13.5,6.72,1497.829,pop,0,1,
+S16776,G35,62,5,P23,far,O,7.22,21.66,1498.834,pop,0,0,hitter not in frame
+S16777,G35,62,6,P54,near,O,15.29,5.68,1499.716,pop,0,1,
+S16779,G35,63,1,P53,far,SE,16.48,22.11,1513.567,pop,1,0,hitter not in frame
+S16780,G35,63,2,P55,near,R,19.77,24.35,1515.442,frame,1,0,cut at frame edge
+S16781,G35,63,3,P23,far,tsDrv,2.14,22.26,1516.214,pop,1,0,hitter not in frame
+S16782,G35,63,4,P54,near,O,19.02,6.12,1517.067,pop,1,1,
+S16784,G35,64,1,P53,far,SE,7.37,21.81,1531.916,pop,0,0,unverified time
+S16785,G35,64,2,P54,near,R,3.64,24.05,1533.576,pop,0,0,unverified time
+S16786,G35,64,3,P23,far,tsDrp,4.38,20.02,1535.237,pop,0,0,unverified time
+S16787,G35,64,4,P54,near,D,16.78,3.88,1536.769,pop,0,0,unverified time
+S16788,G35,64,5,P23,far,O,5.13,9.26,1537.339,interp,0,0,unverified time
+S16789,G35,64,6,P54,near,O,16.33,5.68,1537.744,pop,0,0,unverified time
+S16790,G35,64,7,P53,far,O,10.66,9.56,1538.215,pop,0,0,unverified time
+S16792,G35,66,1,P53,far,SE,12.6,21.21,1584.376,pop,0,0,unverified time
+S16793,G35,66,2,P55,near,R,15.29,20.91,1585.984,pop,0,0,unverified time
+S16794,G35,66,3,P53,far,tsDrp,10.36,22.41,1587.882,pop,0,0,unverified time
+S16796,G35,67,1,P54,near,SE,6.48,21.06,1601.193,pop,0,0,unverified time
+S16797,G35,67,2,P23,far,R,5.43,22.7,1602.249,pop,0,0,unverified time
+S16798,G35,67,3,P54,near,tsDrp,14.54,22.26,1603.776,pop,0,0,unverified time
+S16799,G35,67,4,P23,far,D,4.09,7.17,1605.605,pop,0,0,unverified time
+S16800,G35,67,5,P54,near,D,19.32,6.42,1606.708,pop,0,0,unverified time
+S16801,G35,67,6,P53,far,D,17.68,7.17,1607.631,pop,0,0,unverified time
+S16802,G35,67,7,P54,near,D,8.12,8.36,1608.739,pop,0,0,unverified time
+S16803,G35,67,8,P53,far,O,16.48,7.77,1609.57,pop,0,0,unverified time
+S16804,G35,67,9,P55,near,O,5.88,9.41,1610.388,pop,0,0,unverified time
+S16805,G35,68,1,P55,near,SE,15.59,20.61,1618.969,interp,0,0,unverified time
+S16806,G35,68,2,P53,far,R,18.87,21.06,1620.674,pop,0,0,unverified time
+S16807,G35,68,3,P54,near,tsDrp,13.64,17.77,1622.142,interp,0,0,unverified time
+S16808,G35,68,4,P53,far,D,14.84,7.02,1623.502,interp,0,0,unverified time
+S16809,G35,68,5,P54,near,D,18.28,6.72,1625.15,pop,0,0,unverified time
+S16810,G35,68,6,P53,far,D,18.57,7.32,1626.27,pop,0,0,unverified time
+S16811,G35,68,7,P54,near,D,18.28,6.27,1627.832,pop,0,0,unverified time
+S16812,G35,68,8,P53,far,D,19.02,7.17,1629.064,interp,0,0,unverified time
+S16813,G35,68,9,P55,near,D,4.53,6.72,1630.361,interp,0,0,unverified time
+S16814,G35,68,10,P23,far,D,1.99,8.22,1631.512,pop,0,0,unverified time
+S16815,G35,68,11,P54,near,D,7.67,6.57,1632.818,interp,0,0,unverified time
+S16816,G35,68,12,P23,far,D,6.77,9.41,1634.159,pop,0,0,unverified time
+S16817,G35,68,13,P54,near,D,6.77,6.57,1636.615,pop,0,0,unverified time
+S16818,G35,68,14,P53,far,D,17.83,10.75,1638.122,interp,0,0,unverified time
+S16819,G35,68,15,P55,near,D,5.13,6.27,1640.365,pop,0,0,unverified time
+S16820,G35,68,16,P53,far,D,9.46,10.16,1641.247,pop,0,0,unverified time
+S16821,G35,68,17,P54,near,O,13.2,7.32,1642.168,interp,0,0,unverified time
+S16822,G35,68,18,P53,far,O,14.99,12.7,1642.544,interp,0,0,unverified time
+S16823,G35,68,19,P55,near,D,5.58,8.07,1643.246,interp,0,0,unverified time
+S16824,G35,68,20,P23,far,O,-0.69,4.33,1644.539,pop,0,0,unverified time
+S16825,G35,69,1,P23,far,SE,6.18,21.96,1662.803,interp,0,0,unverified time
+S16826,G35,69,2,P54,near,R,5.88,22.55,1664.276,pop,0,0,unverified time
+S16827,G35,69,3,P23,far,tsDrp,6.18,22.41,1666.116,pop,0,0,unverified time
+S16828,G35,69,4,P54,near,O,15.59,5.38,1666.842,pop,0,0,unverified time
+S16829,G35,69,5,P53,far,O,10.96,8.36,1667.776,pop,0,0,unverified time
+S16830,G35,70,1,P53,far,SE,14.09,21.36,1675.967,pop,0,0,unverified time
+S16831,G35,70,2,P55,near,R,18.72,21.51,1677.182,interp,0,0,unverified time
+S16832,G35,70,3,P23,far,tsDrv,5.28,21.66,1678.91,pop,0,0,unverified time
+S16833,G35,70,4,P54,near,O,11.11,8.36,1679.508,pop,0,0,unverified time
+S16834,G35,70,5,P23,far,L,1.84,18.52,1680.54,interp,0,0,unverified time
+S16835,G35,70,6,P54,near,O,17.98,8.07,1681.366,pop,0,0,unverified time
+S16836,G35,70,7,P53,far,O,15.59,23.15,1682.016,pop,0,0,unverified time
+S16837,G35,71,1,P54,near,SE,7.52,20.61,1688.297,pop,0,0,unverified time
+S16838,G35,71,2,P23,far,R,4.38,23.75,1689.99,interp,0,0,unverified time
+S16839,G35,71,3,P54,near,tsDrp,18.57,16.88,1691.234,pop,0,0,unverified time
+S16840,G35,71,4,P23,far,O,3.94,7.17,1693.573,pop,0,0,unverified time
