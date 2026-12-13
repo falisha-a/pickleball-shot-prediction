@@ -9,8 +9,8 @@
 Click the corners of the playing area (the outer pickleball court lines) in this order:
     1 far-left   2 far-right   3 near-right   4 near-left      (u = undo last click, Enter/Space = save, q = quit)
 Use a frame from the normal wide broadcast view (not a replay or close-up). Court polygon, net line and far-court
-crop are derived from the corners by run_shot_pose.py (see camera_from_corners there). A preview with the derived
-court polygon (green), net line (yellow) and far crop (cyan) is saved next to the config so you can check it.
+crop are derived from the corners by run_shot_pose.py (see camera_from_corners there). A preview with the player
+area (green), net line (yellow) and far crop (cyan) is saved next to the config so you can check it.
 Several games from the same video share one entry (G4, G5, G6 all use video yLAuSzRr9ls).
 """
 import argparse, json, sys
@@ -45,8 +45,13 @@ def preview(frame, corners):
     H, W = frame.shape[:2]
     poly, net, fc = R.camera_from_corners(corners)
     im = frame.copy()
-    cv2.polylines(im, [(poly * [W, H]).astype(np.int32)], True, (0, 255, 0), 2)
-    cv2.line(im, (0, int(net * H)), (W, int(net * H)), (0, 255, 255), 2)
+    x0, x1, y0, y1 = R.COURT_GATE_FT
+    # outline of the player area, walked in small steps and kept to points on screen (it can run behind the camera)
+    edge = [[x, y0] for x in np.linspace(x0, x1, 20)] + [[x1, y] for y in np.linspace(y0, R.COURT_FT[1], 20)]
+    edge += [[x, R.COURT_FT[1]] for x in np.linspace(x1, x0, 20)] + [[x0, y] for y in np.linspace(R.COURT_FT[1], y0, 20)]
+    cv2.polylines(im, [(np.clip(R.court_to_image(corners, edge), -0.5, 1.5) * [W, H]).astype(np.int32)], True, (0, 255, 0), 2)
+    n0, n1 = R.court_to_image(corners, [[0, 22], [R.COURT_FT[0], 22]]) * [W, H]
+    cv2.line(im, tuple(n0.astype(int)), tuple(n1.astype(int)), (0, 255, 255), 2)
     cv2.rectangle(im, (int(fc[0] * W), int(fc[1] * H)), (int(fc[2] * W), int(fc[3] * H)), (255, 255, 0), 2)
     cv2.polylines(im, [(np.array(corners) * [W, H]).astype(np.int32)], True, (0, 0, 255), 2)
     cv2.putText(im, "red=marked court  green=player area  yellow=net  cyan=far crop", (10, 30), 0, 0.8, (255, 255, 255), 2)
